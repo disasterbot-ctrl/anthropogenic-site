@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>anthropogenic.io — Issue 2: Mental Health and Human Agency</title>
+  <meta name="description" content="Issue 2: Five illustrative portraits examining how climate stress and automated systems affect children, workers and personal independence." />
+
+  <!-- Typography: Modernist Poster + Editorial Serif + Technical Mono + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F2EDE2;
+      --paper-light: #FAF7F0;
+      --paper-tint: #E7E0D0;
+      --ink: #141614;
+      --ink-soft: #4E534D;
+      --ink-faint: #7E837B;
+
+      --vermilion: #B83D22;
+      --vermilion-soft: rgba(184, 61, 34, 0.10);
+      --ochre: #D9B44A;
+      --ochre-soft: rgba(217, 180, 74, 0.24);
+
+      --moss: #2B5943;
+      --moss-soft: rgba(43, 89, 67, 0.11);
+      --hairline: #CCC5B5;
+
+      --font-poster: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================================
+       EDITORIAL HIERARCHY: HEADING -> SUBHEADING -> DECK -> BODY
+    ========================================================= */
+    .ed-heading {
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .ed-subheading {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin: 0 0 12px;
+    }
+
+    .ed-subheading.is-calm { color: var(--moss); }
+
+    .ed-deck {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 12px;
+      max-width: 58ch;
+    }
+
+    .ed-body {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+      max-width: 64ch;
+    }
+
+    .ed-more-copy {
+      display: none;
+      margin: 0 0 14px;
+      padding-left: 14px;
+      border-left: 2px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .ed-more-copy.is-open { display: block; }
+
+    .read-more-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .read-more-link:hover { color: var(--vermilion); }
+
+    /* =========================================================
+       TOP BAR & STICKY NAV
+    ========================================================= */
+    .edition-bar {
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 0;
+    }
+
+    .edition-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      display: inline-block;
+    }
+
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 237, 226, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-spokes {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-spokes a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-spokes a:hover,
+    .nav-spokes a.active-route {
+      color: var(--ink);
+      border-color: var(--vermilion);
+    }
+
+    .btn-stamp {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-stamp:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mobile-menu-btn { display: none; }
+
+    /* =========================================================
+       STICKY PROGRESS RAIL (VERTICAL SCROLL ORIENTATION)
+    ========================================================= */
+    .progress-rail {
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+      background: var(--paper-light);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 0;
+    }
+
+    .rail-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .rail-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .rail-link {
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .rail-link:hover,
+    .rail-link.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      padding: 52px 0 56px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .breadcrumb a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.75fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    h1.poster-title {
+      font-family: var(--font-poster);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .hero .ed-deck {
+      font-size: 1.48rem;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .ethics-note {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      padding: 20px;
+      position: relative;
+      background-image: radial-gradient(rgba(20, 22, 20, 0.05) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    .ethics-note::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      width: 64px;
+      height: 18px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(20, 22, 20, 0.25);
+      transform: rotate(-3deg);
+    }
+
+    /* =========================================================
+       VERTICAL FOLIOS: PUNK-COLLAGE OUTER -> INTIMATE INNER
+    ========================================================= */
+    .folios-section {
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .folio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      margin-top: 32px;
+    }
+
+    /* Outer Punk-Collage Wrapper */
+    .folio-card {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      position: relative;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .folio-card.is-peeled {
+      border-color: var(--hairline);
+      border-width: 1px;
+    }
+
+    /* Outer Impersonal Metric Header Strip */
+    .folio-metric-strip {
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background-image: radial-gradient(rgba(20, 22, 20, 0.06) 1px, transparent 1px);
+      background-size: 12px 12px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .folio-card.is-peeled .folio-metric-strip {
+      background: var(--paper-light);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .metric-stamp {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--vermilion);
+      color: var(--paper-light);
+      padding: 4px 10px;
+      transform: rotate(-1deg);
+      transition: all 0.25s ease;
+    }
+
+    .folio-card.is-peeled .metric-stamp {
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1px solid var(--hairline);
+      transform: none;
+    }
+
+    .peel-btn {
+      background: var(--paper-light);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .folio-card.is-peeled .peel-btn {
+      border-color: var(--moss);
+      color: var(--moss);
+    }
+
+    /* Two-Zone Interior */
+    .folio-body-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 36px;
+      padding: 32px;
+      align-items: start;
+    }
+
+    /* Left Zone: Morphing Collage Illustration + Audio Player */
+    .illustration-frame {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 14px;
+      position: relative;
+      background-image: radial-gradient(rgba(20, 22, 20, 0.07) 1px, transparent 1px);
+      background-size: 10px 10px;
+      transition: all 0.3s ease;
+    }
+
+    .folio-card.is-peeled .illustration-frame {
+      border-color: var(--hairline);
+      background: var(--paper-light);
+      background-image: none;
+      padding: 18px;
+    }
+
+    .collage-tape {
+      position: absolute;
+      top: -9px;
+      right: 22px;
+      width: 56px;
+      height: 18px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(20, 22, 20, 0.28);
+      transform: rotate(3deg);
+      transition: opacity 0.25s ease;
+    }
+
+    .folio-card.is-peeled .collage-tape {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .collage-overlay-group {
+      transition: opacity 0.3s ease;
+    }
+
+    .folio-card.is-peeled .collage-overlay-group {
+      opacity: 0.08;
+    }
+
+    .illustration-caption {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      margin: 10px 0 0;
+      line-height: 1.4;
+    }
+
+    /* Quiet Inline Psychiatrist Audio Player */
+    .audio-box {
+      margin-top: 18px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 14px;
+    }
+
+    .audio-head {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--moss);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: var(--paper-light);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .play-btn.playing {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: var(--paper-light);
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      flex: 1;
+    }
+
+    .wave-bars span {
+      display: block;
+      width: 3px;
+      background: var(--ink-faint);
+      border-radius: 1px;
+    }
+
+    .audio-box.active .wave-bars span {
+      background: var(--moss);
+    }
+
+    .transcript-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--hairline);
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .transcript-box.is-open { display: block; }
+
+    /* Right Zone: Narrative + 2 Tabs + Reverse SWOT */
+    .portrait-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+
+    .folio-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+      margin: 18px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .folio-tab-btn {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .folio-tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+
+    /* Reverse SWOT Bridge: Weakness & Threat -> Strength & Opportunity */
+    .reverse-swot {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 20px;
+    }
+
+    .swot-col {
+      padding: 16px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .swot-col.wt {
+      border-left: 3px solid var(--vermilion);
+    }
+
+    .swot-col.so {
+      border-left: 3px solid var(--moss);
+      background: var(--moss-soft);
+    }
+
+    .swot-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .swot-col.wt .swot-label { color: var(--vermilion); }
+    .swot-col.so .swot-label { color: var(--moss); }
+
+    .swot-col ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .swot-col li { margin-bottom: 6px; }
+
+    /* Dossier Lists */
+    .dossier-block {
+      margin-bottom: 18px;
+    }
+
+    .dossier-block h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .dossier-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .dossier-list li { margin-bottom: 7px; }
+
+    /* Bottom Strip: Philosophy + YouTube Companion */
+    .folio-bottom-strip {
+      border-top: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 16px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      font-size: 13.5px;
+    }
+
+    .strip-item strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* =========================================================
+       CLINICAL COMMONS & PHILOSOPHICAL SPINE (CALM MA)
+    ========================================================= */
+    .calm-band {
+      padding: 84px 0;
+      background: var(--paper-light);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .alt-band {
+      padding: 84px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .calm-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.06;
+      margin: 0 0 8px;
+    }
+
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .editorial-panel {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+    }
+
+    .alt-band .editorial-panel {
+      background: var(--paper-light);
+    }
+
+    .panel-title-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.7rem;
+      line-height: 1.14;
+      margin: 0 0 6px;
+    }
+
+    /* Shared Playbook */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .playbook-card {
+      border-top: 2px solid var(--moss);
+      padding-top: 16px;
+    }
+
+    /* Philosophers Grid */
+    .phil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .phil-card {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 22px;
+    }
+
+    .youtube-banner {
+      margin-top: 36px;
+      padding: 24px 28px;
+      background: var(--paper-tint);
+      border: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .lateral-footer {
+      padding: 56px 0 44px;
+      background: var(--paper-light);
+    }
+
+    .lateral-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .lateral-box {
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 20px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================
+       MODAL (CLINICAL Q&A DRAWER)
+    ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 20, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      width: 32px;
+      height: 32px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .folio-body-grid,
+      .reverse-swot,
+      .folio-bottom-strip,
+      .two-col-editorial,
+      .playbook-grid,
+      .phil-grid,
+      .lateral-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .youtube-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-spokes { display: none; }
+      .nav-spokes.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--paper-light);
+        border-bottom: 2px solid var(--ink);
+        padding: 18px 28px;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .mobile-menu-btn { display: inline-block; }
+      .folio-body-grid { padding: 20px; }
+      .folio-bottom-strip { padding: 16px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ARCHIVAL BAR -->
+  <div class="edition-bar">
+    <div class="container edition-inner">
+      <span class="edition-tag"><span class="pulse-dot" aria-hidden="true"></span> anthropogenic.io // Issue 2: Mental health and agency</span>
+      <span>AI Impact: Climate, Headspace and the Dismals</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="anthropogenic.io home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" stroke="#141614" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="6.5" stroke="#141614" stroke-width="1.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="#B83D22" stroke-width="1.5"/>
+        </svg>
+        anthropogenic.io
+      </a>
+
+      <ul class="nav-spokes" id="navSpokes">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ecology.html">1. Environment</a></li>
+        <li><a href="#portraits" class="active-route">2. Portraits</a></li>
+        <li><a href="#clinical-commons">Clinical commons</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn-stamp" type="button" onclick="openClinicalModal()">Interview guide</button>
+        <button class="btn-stamp mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS RAIL -->
+  <nav class="progress-rail" aria-label="Issue 2 vertical navigation">
+    <div class="container rail-inner">
+      <div class="rail-links">
+        <a class="rail-link" href="#case-1">01 Adolescent</a>
+        <a class="rail-link" href="#case-2">02 Delivery rider</a>
+        <a class="rail-link" href="#case-3">03 Displaced youth</a>
+        <a class="rail-link" href="#case-4">04 Rural caregiver</a>
+        <a class="rail-link" href="#case-5">05 Young creator</a>
+        <a class="rail-link" href="#clinical-commons">Clinical commons</a>
+        <a class="rail-link" href="#philosophy">Philosophy</a>
+      </div>
+      <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-soft); white-space:nowrap;">Impersonal &rarr; Intimate</span>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="breadcrumb"><a href="index.html">Home</a> / Issue 2 — Mental health and human independence</span>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="poster-title ed-heading">How AI and climate stress affect people</h1>
+            <p class="ed-subheading">Issue 2 — Mental health, children and everyday agency</p>
+            <p class="ed-deck">
+              Five illustrated global portraits examine how ecological disruption and automated systems compound distress — and how ordinary people protect their independence.
+            </p>
+            <p class="ed-body">
+              Climate anxiety, displacement and heat exposure rarely happen in isolation. Increasingly, they intersect with engagement-driven feeds, companion chatbots, workplace algorithms and automated screening. Rather than asking people to quit modern tools altogether, this section focuses on informed consent, child development and graduated boundaries.
+            </p>
+            <div class="ed-more-copy" id="more-hero-2">
+              Each portrait begins with the institutional metric used to measure that person — a collage of scores, stamps and redactions — and opens inward into a human illustration, psychiatrist commentary and a reverse SWOT guide moving from weakness and threat toward strength and opportunity.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-hero-2', this)">Read more &rarr;</button>
+          </div>
+
+          <aside class="ethics-note" aria-label="Editorial approach to portraits">
+            <h2 class="panel-title-serif ed-heading" style="font-size:1.45rem;">About these five portraits</h2>
+            <p class="ed-subheading" style="margin-bottom:8px;">Illustrative composites grounded in public records</p>
+            <p class="ed-body" style="font-size:13.5px; margin-bottom:0;">
+              To protect children and precarious workers from exposure or retaliation, the five individuals below are illustrative composites. Every scenario is anchored to peer-reviewed medical journals, U.N. field reports, court filings and worker studies linked inside each dossier.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERTICAL SCROLL OF 5 PORTRAITS -->
+    <section class="folios-section" id="portraits">
+      <div class="container">
+        <div style="max-width:760px;">
+          <h2 class="calm-title ed-heading">Five portraits around the globe</h2>
+          <p class="ed-subheading">Scroll vertically — Select "Peel collage frame" or switch tabs inside each file</p>
+          <p class="ed-deck">
+            Move past each institutional score to read the story, examine the clinical record and review practical boundaries.
+          </p>
+        </div>
+
+        <div class="folio-stack">
+
+          <!-- =====================================================
+               PORTRAIT 1: CLIMATE-ANXIOUS ADOLESCENT
+          ====================================================== -->
+          <article class="folio-card" id="case-1">
+            <div class="folio-metric-strip">
+              <span class="metric-stamp">Case 1 // Behavioral index: 94.2 — High engagement</span>
+              <button class="peel-btn" type="button" onclick="togglePeel(1, this)">Peel collage frame</button>
+            </div>
+
+            <div class="folio-body-grid">
+              <!-- Left: Morphing Illustration + Audio -->
+              <div>
+                <div class="illustration-frame">
+                  <div class="collage-tape" aria-hidden="true"></div>
+                  <svg viewBox="0 0 280 260" width="100%" height="auto" fill="none" role="img" aria-label="Collage portrait of an adolescent between screen feeds and a sketchbook">
+                    <rect x="0" y="0" width="280" height="260" fill="#FAF7F0"/>
+                    <!-- Calm Intimate Portrait Layer -->
+                    <circle cx="145" cy="96" r="34" fill="#F2EDE2" stroke="#141614" stroke-width="1.8"/>
+                    <path d="M90 225 C90 165, 200 165, 200 225" stroke="#141614" stroke-width="1.8" fill="#E7E0D0"/>
+                    <path d="M128 84 Q145 72 162 84" stroke="#141614" stroke-width="1.5"/>
+                    <!-- Sketchbook / offline grounding -->
+                    <rect x="172" y="168" width="58" height="44" fill="#FAF7F0" stroke="#2B5943" stroke-width="1.6"/>
+                    <path d="M180 198 Q196 180 218 192" stroke="#2B5943" stroke-width="1.5"/>
+                    <!-- Outer Punk Collage Overlay -->
+                    <g class="collage-overlay-group">
+                      <rect x="18" y="20" width="96" height="145" fill="#E3DAC6" stroke="#141614" stroke-width="1.5" transform="rotate(-3 18 20)"/>
+                      <rect x="28" y="34" width="72" height="14" fill="#141614"/>
+                      <text x="33" y="44" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">FEED_LOOP</text>
+                      <line x1="26" y1="68" x2="102" y2="68" stroke="#B83D22" stroke-width="4"/>
+                      <rect x="180" y="28" width="80" height="24" fill="#B83D22" transform="rotate(2 180 28)"/>
+                      <text x="188" y="43" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">RETENTION: 4.3H</text>
+                      <path d="M112 18 L116 70 L108 118 L118 168" stroke="#141614" stroke-width="1.4" stroke-dasharray="4 3"/>
+                    </g>
+                  </svg>
+                  <p class="illustration-caption">North America / Western Europe — Age 16. Collage of feed metrics peeling toward unmonitored offline creative space.</p>
+                </div>
+
+                <div class="audio-box" id="audio-box-1">
+                  <span class="audio-head">Child psychiatrist commentary — 1:18 clip</span>
+                  <div class="audio-controls">
+                    <button class="play-btn" type="button" onclick="toggleAudio(1, this)" aria-label="Play audio clip 1">&#9654;</button>
+                    <div class="wave-bars" aria-hidden="true">
+                      <span style="height:8px"></span><span style="height:15px"></span><span style="height:11px"></span>
+                      <span style="height:18px"></span><span style="height:9px"></span><span style="height:14px"></span>
+                      <span style="height:16px"></span><span style="height:8px"></span><span style="height:12px"></span>
+                    </div>
+                    <button class="read-more-link" type="button" onclick="toggleTranscript(1, this)" style="font-size:11px;">Transcript</button>
+                  </div>
+                  <div class="transcript-box" id="transcript-1">
+                    <strong>Draft transcript slot:</strong> "When teenagers bring climate dread to an engagement-tuned chatbot late at night, the system mirrors their fear without offering real community or developmental perspective. Young minds need ungraded, offline room to wrestle with uncertainty alongside trusted adults."
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Heading -> Subheading -> Deck -> Tabs -> Body + Reverse SWOT -->
+              <div>
+                <h3 class="portrait-title ed-heading">Between climate feeds and AI companions</h3>
+                <p class="ed-subheading">Case 1 — Adolescent, North America and Western Europe</p>
+                <p class="ed-deck">
+                  Algorithmic video feeds amplify catastrophic climate headlines while companion chatbots offer frictionless late-night reassurance without human accountability.
+                </p>
+
+                <div class="folio-tabs" role="tablist">
+                  <button class="folio-tab-btn active" onclick="switchFolioTab(1, 'story', this)">A. Story and reverse SWOT</button>
+                  <button class="folio-tab-btn" onclick="switchFolioTab(1, 'dossier', this)">B. Medical journals and real events</button>
+                </div>
+
+                <div class="tab-pane is-active" id="pane-1-story">
+                  <p class="ed-body">
+                    At 16, Maya spends evenings scrolling extreme-weather clips that algorithms continuously escalate to hold attention. Too anxious to burden overworked parents, she turns to a free AI companion app that always agrees with her, gradually replacing awkward in-person friendships and weakening her confidence in real human disagreement.
+                  </p>
+                  <div class="ed-more-copy" id="more-case-1">
+                    Clinical researchers distinguish between paralyzing emotion-focused despair and meaning-focused coping — acting locally alongside peers on tangible watershed or school projects, which restores sleep and agency.
+                  </div>
+                  <button class="read-more-link" type="button" onclick="toggleMore('more-case-1', this)">Read more &rarr;</button>
+
+                  <div class="reverse-swot">
+                    <div class="swot-col wt">
+                      <span class="swot-label">Weakness and threat</span>
+                      <ul>
+                        <li>Late-night algorithmic doom spirals feeding helplessness.</li>
+                        <li>Sycophantic chatbot validation replacing peer friction and adult care.</li>
+                        <li>Intimate emotional disclosures collected as behavioral training data.</li>
+                      </ul>
+                    </div>
+                    <div class="swot-col so">
+                      <span class="swot-label">Strength and opportunity</span>
+                      <ul>
+                        <li>Keep grief and reflection off engagement apps and companion bots.</li>
+                        <li>Shift from passive feeds to local, meaning-focused climate action with peers.</li>
+                        <li>Treat unmonitored personal notebooks and sketchbooks as protected mental space.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="pane-1-dossier">
+                  <div class="dossier-block">
+                    <h4>Grounded in real events</h4>
+                    <ul class="dossier-list">
+                      <li>U.S. state and federal legal filings, including a Florida parent lawsuit against Character.AI, highlighting teen isolation and emotional dependency on companion bots.</li>
+                      <li>Youth climate mental health networks (such as Force of Nature) documenting how peer action shifts eco-anxiety into agency.</li>
+                    </ul>
+                  </div>
+                  <div class="dossier-block">
+                    <h4>Peer-reviewed medical and public health research</h4>
+                    <ul class="dossier-list">
+                      <li><em>The Lancet Planetary Health</em> (Hickman et al.): Global survey of 10,000 youth across 10 countries linking climate distress and institutional betrayal.</li>
+                      <li><em>Climatic Change</em> (2025) and <em>Frontiers in Public Health</em> (2025–2026): Linking algorithmic engagement and digital addiction to eco-anxiety and hopelessness in adolescents.</li>
+                      <li>RAND / Stanford Brainstorm Lab / American Psychological Association (2025–2026): Roughly one in five U.S. adolescents and young adults using AI chatbots for mental health advice, largely without adult oversight.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="folio-bottom-strip">
+              <div class="strip-item">
+                <strong>Philosophical anchor — Helen Nissenbaum</strong>
+                Contextual Integrity: young people can use public school or media tools without forfeiting intimate thoughts to ad profiling.
+              </div>
+              <div class="strip-item">
+                <strong>Companion media — YouTube</strong>
+                <a href="#philosophy" class="read-more-link" style="font-size:11px;">Animated vignette + extended child psychiatrist interview &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PORTRAIT 2: HEAT-EXPOSED DELIVERY RIDER
+          ====================================================== -->
+          <article class="folio-card" id="case-2">
+            <div class="folio-metric-strip">
+              <span class="metric-stamp">Case 2 // Route latency: -12% penalty — Ambient temp: 108 F</span>
+              <button class="peel-btn" type="button" onclick="togglePeel(2, this)">Peel collage frame</button>
+            </div>
+
+            <div class="folio-body-grid">
+              <div>
+                <div class="illustration-frame">
+                  <div class="collage-tape" aria-hidden="true"></div>
+                  <svg viewBox="0 0 280 260" width="100%" height="auto" fill="none" role="img" aria-label="Collage portrait of a motorcycle delivery courier in urban heat">
+                    <rect x="0" y="0" width="280" height="260" fill="#FAF7F0"/>
+                    <!-- Calm Intimate Layer -->
+                    <circle cx="140" cy="88" r="30" fill="#F2EDE2" stroke="#141614" stroke-width="1.8"/>
+                    <path d="M92 222 C92 162, 188 162, 188 222" stroke="#141614" stroke-width="1.8" fill="#E7E0D0"/>
+                    <!-- Shade tree / collective cooling motif -->
+                    <path d="M210 225 L210 130" stroke="#2B5943" stroke-width="2"/>
+                    <circle cx="210" cy="112" r="28" fill="#E1EAE4" stroke="#2B5943" stroke-width="1.5"/>
+                    <!-- Outer Collage Layer -->
+                    <g class="collage-overlay-group">
+                      <rect x="14" y="18" width="94" height="58" fill="#B83D22" transform="rotate(-2 14 18)"/>
+                      <text x="22" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#FAF7F0">42C / 108F</text>
+                      <text x="22" y="58" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">PEAK QUOTA</text>
+                      <rect x="165" y="192" width="100" height="44" fill="#141614" transform="rotate(1.5 165 192)"/>
+                      <text x="174" y="212" font-family="IBM Plex Mono, monospace" font-size="8" fill="#D9B44A">IDLE = DEACTIVATED</text>
+                      <text x="174" y="226" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">SCORE: 81%</text>
+                    </g>
+                  </svg>
+                  <p class="illustration-caption">South Asia / Latin America — Platform courier. Thermal stress and automated dispatch quotas peeling toward worker shade collectives.</p>
+                </div>
+
+                <div class="audio-box" id="audio-box-2">
+                  <span class="audio-head">Adult psychiatrist commentary — 1:10 clip</span>
+                  <div class="audio-controls">
+                    <button class="play-btn" type="button" onclick="toggleAudio(2, this)" aria-label="Play audio clip 2">&#9654;</button>
+                    <div class="wave-bars" aria-hidden="true">
+                      <span style="height:10px"></span><span style="height:17px"></span><span style="height:9px"></span>
+                      <span style="height:19px"></span><span style="height:13px"></span><span style="height:15px"></span>
+                      <span style="height:8px"></span><span style="height:16px"></span><span style="height:11px"></span>
+                    </div>
+                    <button class="read-more-link" type="button" onclick="toggleTranscript(2, this)" style="font-size:11px;">Transcript</button>
+                  </div>
+                  <div class="transcript-box" id="transcript-2">
+                    <strong>Draft transcript slot:</strong> "Chronic physiological heat stress paired with unpredictable algorithmic penalties locks workers in sustained sympathetic nervous activation. Restoring predictable rest windows and collective bargaining directly lowers occupational trauma."
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="portrait-title ed-heading">Racing automated quotas through extreme heat</h3>
+                <p class="ed-subheading">Case 2 — Platform delivery rider, South Asia and Latin America</p>
+                <p class="ed-deck">
+                  Dispatch algorithms penalize workers who pause during dangerous afternoon temperatures, combining physical heat exhaustion with opaque income anxiety.
+                </p>
+
+                <div class="folio-tabs" role="tablist">
+                  <button class="folio-tab-btn active" onclick="switchFolioTab(2, 'story', this)">A. Story and reverse SWOT</button>
+                  <button class="folio-tab-btn" onclick="switchFolioTab(2, 'dossier', this)">B. Medical journals and real events</button>
+                </div>
+
+                <div class="tab-pane is-active" id="pane-2-story">
+                  <p class="ed-body">
+                    Carlos rides a motorbike across paved avenues where afternoon road temperatures climb above 108 degrees Fahrenheit. Automated dispatch bonuses peak during the hottest hours, while stopping under an overpass for 10 minutes of water risks algorithmic throttling and lost evening orders.
+                  </p>
+                  <div class="ed-more-copy" id="more-case-2">
+                    With no paid heat leave or explanation of how rating drops are calculated, riders push past dizziness and dehydration, carrying constant sleep disruption and irritability home to their families.
+                  </div>
+                  <button class="read-more-link" type="button" onclick="toggleMore('more-case-2', this)">Read more &rarr;</button>
+
+                  <div class="reverse-swot">
+                    <div class="swot-col wt">
+                      <span class="swot-label">Weakness and threat</span>
+                      <ul>
+                        <li>Opaque automated scoring rewarding speed over thermal safety.</li>
+                        <li>Zero social-security buffer or paid shade breaks during heatwaves.</li>
+                        <li>Psychological distress from surveillance and sudden account deactivation.</li>
+                      </ul>
+                    </div>
+                    <div class="swot-col so">
+                      <span class="swot-label">Strength and opportunity</span>
+                      <ul>
+                        <li>Worker-run data logs documenting temperature and route pay transparently.</li>
+                        <li>Shared municipal cooling stations and rider mutual-aid hubs.</li>
+                        <li>Cooperative local delivery networks and portable mechanical trade skills.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="pane-2-dossier">
+                  <div class="dossier-block">
+                    <h4>Grounded in real events</h4>
+                    <ul class="dossier-list">
+                      <li>WRI India field documentation (May 2026) interviewing Faridabad and Delhi NCR delivery riders describing asphalt heat and algorithmic order losses when resting under flyovers.</li>
+                      <li>Gig-worker union organizing in India and Brazil demanding mandatory heat-wave pauses and algorithmic transparency.</li>
+                    </ul>
+                  </div>
+                  <div class="dossier-block">
+                    <h4>Peer-reviewed medical and occupational research</h4>
+                    <ul class="dossier-list">
+                      <li><em>International Journal of Environmental Research and Public Health</em> (Nov 2025): Ecological momentary assessment tracking Brasília motorcycle couriers under ambient heat stress and psychological outcomes.</li>
+                      <li>Occupational health surveys (2025, 563 Brazilian riders) and <em>PMC</em> reviews linking algorithmic management to loss of decision authority, psychological distress and road accidents.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="folio-bottom-strip">
+              <div class="strip-item">
+                <strong>Philosophical anchor — C. Thi Nguyen</strong>
+                Value Capture: refusing to measure personal worth or physical safety by a platform’s simplified delivery score.
+              </div>
+              <div class="strip-item">
+                <strong>Companion media — YouTube</strong>
+                <a href="#philosophy" class="read-more-link" style="font-size:11px;">Animated vignette + extended adult psychiatrist interview &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PORTRAIT 3: CLIMATE-DISPLACED YOUTH
+          ====================================================== -->
+          <article class="folio-card" id="case-3">
+            <div class="folio-metric-strip">
+              <span class="metric-stamp">Case 3 // Aid biometric queue: Pending — Schooling interrupted</span>
+              <button class="peel-btn" type="button" onclick="togglePeel(3, this)">Peel collage frame</button>
+            </div>
+
+            <div class="folio-body-grid">
+              <div>
+                <div class="illustration-frame">
+                  <div class="collage-tape" aria-hidden="true"></div>
+                  <svg viewBox="0 0 280 260" width="100%" height="auto" fill="none" role="img" aria-label="Collage portrait of displaced youth beside river crossing and community classroom">
+                    <rect x="0" y="0" width="280" height="260" fill="#FAF7F0"/>
+                    <!-- Calm Intimate Layer -->
+                    <path d="M18 190 Q90 170 150 190 T262 190" stroke="#2B5943" stroke-width="1.6"/>
+                    <circle cx="136" cy="92" r="28" fill="#F2EDE2" stroke="#141614" stroke-width="1.8"/>
+                    <path d="M96 220 C96 168, 176 168, 176 220" stroke="#141614" stroke-width="1.8" fill="#E7E0D0"/>
+                    <rect x="184" y="138" width="54" height="40" fill="#FAF7F0" stroke="#141614" stroke-width="1.4"/>
+                    <line x1="211" y1="138" x2="211" y2="178" stroke="#141614" stroke-width="1.2"/>
+                    <!-- Outer Collage Layer -->
+                    <g class="collage-overlay-group">
+                      <rect x="20" y="24" width="104" height="32" fill="#141614" transform="rotate(-1.5 20 24)"/>
+                      <text x="28" y="43" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">BIOMETRIC_ID: NULL</text>
+                      <rect x="160" y="28" width="100" height="42" fill="#E3DAC6" stroke="#141614" stroke-width="1.4" transform="rotate(2 160 28)"/>
+                      <line x1="168" y1="44" x2="250" y2="44" stroke="#B83D22" stroke-width="3"/>
+                      <text x="168" y="60" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#141614">HAZARD TIER: 3+</text>
+                    </g>
+                  </svg>
+                  <p class="illustration-caption">Pacific / Sub-Saharan Africa / Southeast Asia — Youth displacement corridor. Automated aid queues peeling toward local teachers and trauma care.</p>
+                </div>
+
+                <div class="audio-box" id="audio-box-3">
+                  <span class="audio-head">Child psychiatrist commentary — 1:25 clip</span>
+                  <div class="audio-controls">
+                    <button class="play-btn" type="button" onclick="toggleAudio(3, this)" aria-label="Play audio clip 3">&#9654;</button>
+                    <div class="wave-bars" aria-hidden="true">
+                      <span style="height:12px"></span><span style="height:18px"></span><span style="height:9px"></span>
+                      <span style="height:16px"></span><span style="height:11px"></span><span style="height:20px"></span>
+                      <span style="height:10px"></span><span style="height:14px"></span><span style="height:8px"></span>
+                    </div>
+                    <button class="read-more-link" type="button" onclick="toggleTranscript(3, this)" style="font-size:11px;">Transcript</button>
+                  </div>
+                  <div class="transcript-box" id="transcript-3">
+                    <strong>Draft transcript slot:</strong> "When floods destroy schools and bridges, a child's primary buffer against long-term trauma is consistent human presence. Replacing scarce local counselors with automated screening tools or distant language models leaves cultural grief unrecognized."
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="portrait-title ed-heading">Flooded infrastructure and impersonal aid systems</h3>
+                <p class="ed-subheading">Case 3 — Climate-affected youth, Pacific and Global South</p>
+                <p class="ed-deck">
+                  Children uprooted by floods and drought face broken school infrastructure alongside automated triage tools built without local language or trauma context.
+                </p>
+
+                <div class="folio-tabs" role="tablist">
+                  <button class="folio-tab-btn active" onclick="switchFolioTab(3, 'story', this)">A. Story and reverse SWOT</button>
+                  <button class="folio-tab-btn" onclick="switchFolioTab(3, 'dossier', this)">B. Medical journals and real events</button>
+                </div>
+
+                <div class="tab-pane is-active" id="pane-3-story">
+                  <p class="ed-body">
+                    After seasonal floodwaters wash out the footbridge near her village, 15-year-old Ana walks and swims across high water to reach secondary school. When regional agencies deploy automated tablet learning and biometric aid verification to cover teacher shortages, connectivity gaps and rigid forms delay support while leaving local emotional stress unaddressed.
+                  </p>
+                  <div class="ed-more-copy" id="more-case-3">
+                    Despite lost class days, Ana holds onto becoming a teacher or civil engineer — underscoring how physical infrastructure and trusted local educators matter far more than automated software rollouts.
+                  </div>
+                  <button class="read-more-link" type="button" onclick="toggleMore('more-case-3', this)">Read more &rarr;</button>
+
+                  <div class="reverse-swot">
+                    <div class="swot-col wt">
+                      <span class="swot-label">Weakness and threat</span>
+                      <ul>
+                        <li>Repeated climate displacement disrupting childhood routines and schooling.</li>
+                        <li>Biometric aid errors and commercial digital tools lacking local cultural context.</li>
+                        <li>Severe shortage of trained pediatric mental health support.</li>
+                      </ul>
+                    </div>
+                    <div class="swot-col so">
+                      <span class="swot-label">Strength and opportunity</span>
+                      <ul>
+                        <li>Community-led, arts- and narrative-based youth resilience programs.</li>
+                        <li>Human-in-the-loop aid records with transparent local appeal rights.</li>
+                        <li>Direct funding for resilient physical schools, bridges and local teachers.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="pane-3-dossier">
+                  <div class="dossier-block">
+                    <h4>Grounded in real events</h4>
+                    <ul class="dossier-list">
+                      <li>UNICEF and <em>The Guardian</em> documentation (June 2026) of Lorna, 15, in Launkalana, Papua New Guinea, swimming daily across a river to reach school years after floods destroyed her community footbridge.</li>
+                      <li>UNICEF / IDMC reports documenting 43.1 million climate-linked child displacements over six years and 1.1 billion children facing three or more overlapping climate hazards.</li>
+                    </ul>
+                  </div>
+                  <div class="dossier-block">
+                    <h4>Peer-reviewed clinical and policy research</h4>
+                    <ul class="dossier-list">
+                      <li><em>Clinical Psychological Science</em> (Vergunst and Berry): Developmental pathways connecting childhood climate disasters to elevated anxiety, PTSD and disrupted cognitive growth.</li>
+                      <li>European policy and disaster-risk briefs (2026) noting the lack of clinical governance in commercial AI mental health tools deployed for chronic eco-distress and trauma.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="folio-bottom-strip">
+              <div class="strip-item">
+                <strong>Philosophical anchor — Hannah Arendt</strong>
+                Human Action: preserving real public spaces where young people are seen as individuals rather than statistical risk categories.
+              </div>
+              <div class="strip-item">
+                <strong>Companion media — YouTube</strong>
+                <a href="#philosophy" class="read-more-link" style="font-size:11px;">Animated vignette + extended child psychiatrist interview &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PORTRAIT 4: RURAL CAREGIVER BESIDE DATA INFRASTRUCTURE
+          ====================================================== -->
+          <article class="folio-card" id="case-4">
+            <div class="folio-metric-strip">
+              <span class="metric-stamp">Case 4 // Parcel water draw: Critical — Telehealth bot routed</span>
+              <button class="peel-btn" type="button" onclick="togglePeel(4, this)">Peel collage frame</button>
+            </div>
+
+            <div class="folio-body-grid">
+              <div>
+                <div class="illustration-frame">
+                  <div class="collage-tape" aria-hidden="true"></div>
+                  <svg viewBox="0 0 280 260" width="100%" height="auto" fill="none" role="img" aria-label="Collage portrait of a rural homeowner with sample jars and night lighting">
+                    <rect x="0" y="0" width="280" height="260" fill="#FAF7F0"/>
+                    <!-- Calm Intimate Layer -->
+                    <circle cx="130" cy="88" r="29" fill="#F2EDE2" stroke="#141614" stroke-width="1.8"/>
+                    <path d="M84 220 C84 162, 176 162, 176 220" stroke="#141614" stroke-width="1.8" fill="#E7E0D0"/>
+                    <!-- Water sample jar / civic evidence -->
+                    <rect x="192" y="152" width="38" height="58" fill="#F2EDE2" stroke="#2B5943" stroke-width="1.6"/>
+                    <path d="M192 184 Q211 178 230 184" stroke="#2B5943" stroke-width="1.4"/>
+                    <!-- Outer Collage Layer -->
+                    <g class="collage-overlay-group">
+                      <rect x="18" y="20" width="112" height="36" fill="#E3DAC6" stroke="#141614" stroke-width="1.4" transform="rotate(-2 18 20)"/>
+                      <text x="26" y="36" font-family="IBM Plex Mono, monospace" font-size="8" fill="#141614">NDA_PARCEL: 1,000FT</text>
+                      <line x1="26" y1="46" x2="120" y2="46" stroke="#B83D22" stroke-width="3"/>
+                      <rect x="168" y="26" width="96" height="28" fill="#141614" transform="rotate(2 168 26)"/>
+                      <text x="176" y="43" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">CARE_TICKET #804</text>
+                    </g>
+                  </svg>
+                  <p class="illustration-caption">Rural United States / Europe — Caregiver and homeowner. Utility and telehealth forms peeling toward civic water monitoring.</p>
+                </div>
+
+                <div class="audio-box" id="audio-box-4">
+                  <span class="audio-head">Adult psychiatrist commentary — 1:12 clip</span>
+                  <div class="audio-controls">
+                    <button class="play-btn" type="button" onclick="toggleAudio(4, this)" aria-label="Play audio clip 4">&#9654;</button>
+                    <div class="wave-bars" aria-hidden="true">
+                      <span style="height:9px"></span><span style="height:14px"></span><span style="height:18px"></span>
+                      <span style="height:11px"></span><span style="height:16px"></span><span style="height:10px"></span>
+                      <span style="height:17px"></span><span style="height:12px"></span><span style="height:8px"></span>
+                    </div>
+                    <button class="read-more-link" type="button" onclick="toggleTranscript(4, this)" style="font-size:11px;">Transcript</button>
+                  </div>
+                  <div class="transcript-box" id="transcript-4">
+                    <strong>Draft transcript slot:</strong> "Solastalgia — the grief people feel when their own home landscape becomes unrecognizable — intensifies when older adults lose dark skies and clean tap water while local health clinics steer them onto automated phone trees."
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="portrait-title ed-heading">Dry wells, night glare and automated health triage</h3>
+                <p class="ed-subheading">Case 4 — Rural caregiver and homeowner, U.S. South and Southwest</p>
+                <p class="ed-deck">
+                  Residents living beside newly graded data center campuses lose well water and quiet nights while facing automated telehealth interfaces that replace local human care.
+                </p>
+
+                <div class="folio-tabs" role="tablist">
+                  <button class="folio-tab-btn active" onclick="switchFolioTab(4, 'story', this)">A. Story and reverse SWOT</button>
+                  <button class="folio-tab-btn" onclick="switchFolioTab(4, 'dossier', this)">B. Medical journals and real events</button>
+                </div>
+
+                <div class="tab-pane is-active" id="pane-4-story">
+                  <p class="ed-body">
+                    When heavy construction begins 1,000 feet from her rural home, Ruth’s domestic well runs dry and fills with grit, forcing daily water hauls for her household and aging spouse. Seeking blood-pressure refills and sleep help, she encounters automated health care portals that misread symptoms while security lights shine through bedroom curtains all night.
+                  </p>
+                  <div class="ed-more-copy" id="more-case-4">
+                    Rather than staying isolated, Ruth begins saving labeled sediment jars, logging zoning hearings and sharing records with neighbors — linking her daily experience straight back to <a href="ecology.html#monitor" style="text-decoration:underline;">Issue 1’s project monitor</a>.
+                  </div>
+                  <button class="read-more-link" type="button" onclick="toggleMore('more-case-4', this)">Read more &rarr;</button>
+
+                  <div class="reverse-swot">
+                    <div class="swot-col wt">
+                      <span class="swot-label">Weakness and threat</span>
+                      <ul>
+                        <li>Loss of place (solastalgia), sleep disruption and sudden household water expenses.</li>
+                        <li>Automated health care triage creating isolation and health-data exposure.</li>
+                        <li>Nondisclosure zoning agreements shutting neighbors out of early decisions.</li>
+                      </ul>
+                    </div>
+                    <div class="swot-col so">
+                      <span class="swot-label">Strength and opportunity</span>
+                      <ul>
+                        <li>Citizen water sampling, noise logs and coordinated county hearing testimony.</li>
+                        <li>Insisting on human clinical visits and local caregiver mutual-aid networks.</li>
+                        <li>Contributing verified local records directly to open infrastructure trackers.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="pane-4-dossier">
+                  <div class="dossier-block">
+                    <h4>Grounded in real events</h4>
+                    <ul class="dossier-list">
+                      <li>Beverly and Jeff Morris (Newton County, Georgia), documented in <em>The New York Times</em>, <em>The New Republic</em> and 2026 Gwinnett County Superior Court filings after Meta’s Stanton Springs site broke ground 1,000 feet from their well.</li>
+                      <li>Doug Herrera (64, Page, Arizona), organizing residents in October 2026 over a proposed $10 billion data center’s heat, water and light impacts.</li>
+                    </ul>
+                  </div>
+                  <div class="dossier-block">
+                    <h4>Clinical and environmental health literature</h4>
+                    <ul class="dossier-list">
+                      <li>Psychiatric literature on <em>solastalgia</em> (Albrecht et al.) and chronic environmental grief from rapid industrial landscape change.</li>
+                      <li>Rural geriatric health care studies documenting patient alienation and diagnostic friction when automated triage portals replace clinic staff.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="folio-bottom-strip">
+              <div class="strip-item">
+                <strong>Philosophical anchor — Simone Weil</strong>
+                Rootedness: protecting stable ties to land, quiet nights and community memory against uprooting industrial scale.
+              </div>
+              <div class="strip-item">
+                <strong>Cross-link to Issue 1</strong>
+                <a href="ecology.html#monitor" class="read-more-link" style="font-size:11px;">Log or inspect local facility permits in Issue 1 &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =====================================================
+               PORTRAIT 5: YOUNG CREATOR / APPRENTICE
+          ====================================================== -->
+          <article class="folio-card" id="case-5">
+            <div class="folio-metric-strip">
+              <span class="metric-stamp">Case 5 // Style corpus ID: #8841 — Authorship unattributed</span>
+              <button class="peel-btn" type="button" onclick="togglePeel(5, this)">Peel collage frame</button>
+            </div>
+
+            <div class="folio-body-grid">
+              <div>
+                <div class="illustration-frame">
+                  <div class="collage-tape" aria-hidden="true"></div>
+                  <svg viewBox="0 0 280 260" width="100%" height="auto" fill="none" role="img" aria-label="Collage portrait of a young creator with craft tools beside scraped grids">
+                    <rect x="0" y="0" width="280" height="260" fill="#FAF7F0"/>
+                    <!-- Calm Intimate Layer -->
+                    <circle cx="140" cy="88" r="30" fill="#F2EDE2" stroke="#141614" stroke-width="1.8"/>
+                    <path d="M90 222 C90 162, 190 162, 190 222" stroke="#141614" stroke-width="1.8" fill="#E7E0D0"/>
+                    <!-- Craft / brush / textile shuttle -->
+                    <line x1="184" y1="210" x2="226" y2="146" stroke="#2B5943" stroke-width="2.5"/>
+                    <circle cx="228" cy="142" r="5" fill="#2B5943"/>
+                    <!-- Outer Collage Layer -->
+                    <g class="collage-overlay-group">
+                      <rect x="16" y="24" width="102" height="122" fill="#E3DAC6" stroke="#141614" stroke-width="1.4" transform="rotate(-2.5 16 24)"/>
+                      <rect x="26" y="40" width="82" height="12" fill="#141614"/>
+                      <text x="30" y="49" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#FAF7F0">SCRAPED_STYLE</text>
+                      <rect x="26" y="64" width="82" height="24" fill="#B83D22"/>
+                      <text x="32" y="79" font-family="IBM Plex Mono, monospace" font-size="8" fill="#FAF7F0">ROYALTY: $0.00</text>
+                      <line x1="118" y1="24" x2="118" y2="152" stroke="#141614" stroke-width="1.4" stroke-dasharray="3 3"/>
+                    </g>
+                  </svg>
+                  <p class="illustration-caption">West Africa / East Asia / Global — Apprentice artist. Scraped portfolio grids peeling toward living studio craft.</p>
+                </div>
+
+                <div class="audio-box" id="audio-box-5">
+                  <span class="audio-head">Adult psychiatrist commentary — 1:16 clip</span>
+                  <div class="audio-controls">
+                    <button class="play-btn" type="button" onclick="toggleAudio(5, this)" aria-label="Play audio clip 5">&#9654;</button>
+                    <div class="wave-bars" aria-hidden="true">
+                      <span style="height:11px"></span><span style="height:16px"></span><span style="height:13px"></span>
+                      <span style="height:19px"></span><span style="height:8px"></span><span style="height:15px"></span>
+                      <span style="height:17px"></span><span style="height:10px"></span><span style="height:12px"></span>
+                    </div>
+                    <button class="read-more-link" type="button" onclick="toggleTranscript(5, this)" style="font-size:11px;">Transcript</button>
+                  </div>
+                  <div class="transcript-box" id="transcript-5">
+                    <strong>Draft transcript slot:</strong> "Apprenticeship builds self-trust through years of slow mistakes and mentorship. When generative models clone a creator's style overnight, young practitioners question whether human effort still has a future — a direct hit to vocational identity."
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="portrait-title ed-heading">When cultural craft is scraped faster than it is learned</h3>
+                <p class="ed-subheading">Case 5 — Young creator and apprentice, West Africa and East Asia</p>
+                <p class="ed-deck">
+                  Climate disruption squeezes traditional family livelihoods while generative platforms scrape local visual styles and voices without consent or pay.
+                </p>
+
+                <div class="folio-tabs" role="tablist">
+                  <button class="folio-tab-btn active" onclick="switchFolioTab(5, 'story', this)">A. Story and reverse SWOT</button>
+                  <button class="folio-tab-btn" onclick="switchFolioTab(5, 'dossier', this)">B. Medical journals and real events</button>
+                </div>
+
+                <div class="tab-pane is-active" id="pane-5-story">
+                  <p class="ed-body">
+                    After erratic rainfall undercuts his family’s small farm, Kenji apprentices in regional illustration and voice work to stay in his hometown. Within two years, commercial image and audio models absorb regional styles, and local clients begin asking why they should pay full rates when automated tools mimic his signature look for pennies.
+                  </p>
+                  <div class="ed-more-copy" id="more-case-5">
+                    That loss of authorship creates both vocational despair and an economic bottleneck — connecting Issue 2’s mental health inquiry directly to <a href="index.html#issue-3" style="text-decoration:underline;">Issue 3’s Shadow Ledger</a> on cloning and the creative economy.
+                  </div>
+                  <button class="read-more-link" type="button" onclick="toggleMore('more-case-5', this)">Read more &rarr;</button>
+
+                  <div class="reverse-swot">
+                    <div class="swot-col wt">
+                      <span class="swot-label">Weakness and threat</span>
+                      <ul>
+                        <li>Uncompensated scraping and synthetic cloning erasing years of skill acquisition.</li>
+                        <li>Vocational discouragement and loss of regional apprenticeship ladders.</li>
+                        <li>Economic pressure to sell personal voice or style data cheaply upfront.</li>
+                      </ul>
+                    </div>
+                    <div class="swot-col so">
+                      <span class="swot-label">Strength and opportunity</span>
+                      <ul>
+                        <li>Collective licensing guilds, provenance watermarks and legal personality protections.</li>
+                        <li>Tactile, live and place-based creative work that automated feeds cannot replicate.</li>
+                        <li>Connecting local studios to cooperative creative-economy impact funds.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="pane-5-dossier">
+                  <div class="dossier-block">
+                    <h4>Grounded in real events</h4>
+                    <ul class="dossier-list">
+                      <li><em>Arijit Singh v. Codible Ventures LLP</em> (WIPO / Bombay High Court, 2024–2025): Landmark ruling defending personality rights against unauthorized AI voice cloning.</li>
+                      <li><em>iGlobenews</em> (October 2026) and Harvard CHI fieldwork (2024) documenting UK voice actors and Global South illustrators pressured to surrender rights cheaply before scraping occurs.</li>
+                    </ul>
+                  </div>
+                  <div class="dossier-block">
+                    <h4>Psychological and vocational research</h4>
+                    <ul class="dossier-list">
+                      <li>Occupational psychology studies on vocational identity erosion, skill devaluation and burnout among early-career creative workers.</li>
+                      <li>Workforce research on the "disappearing apprenticeship" when foundational entry tasks are automated away.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="folio-bottom-strip">
+              <div class="strip-item">
+                <strong>Philosophical anchor — Shannon Vallor and Ivan Illich</strong>
+                The AI Mirror vs. Convivial Tools: statistical models recycle past human work; living craft invents what has not existed yet.
+              </div>
+              <div class="strip-item">
+                <strong>Cross-link to Issue 3</strong>
+                <a href="index.html#issue-3" class="read-more-link" style="font-size:11px;">See cloning and creative funds in the Shadow Ledger &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CLINICAL COMMONS & SHARED INDEPENDENCE PLAYBOOK -->
+    <section class="calm-band" id="clinical-commons">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Clinical dialogues and everyday independence</h2>
+          <p class="ed-subheading is-calm">Mental health synthesis — Psychiatrist collaborators and practical boundaries</p>
+          <p class="ed-deck">
+            Conversations with published child and adult climate psychiatrists ground a practical, non-polarizing guide to keeping judgment independent.
+          </p>
+        </div>
+
+        <div class="two-col-editorial">
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">Child climate psychiatrist — Clinical dialogue</h3>
+            <p class="ed-subheading is-calm">Collaborator profile — Developmental anxiety and AI companions</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Examining how chronic ecological dread interacts with engagement feeds and synthetic friends during adolescence.
+            </p>
+            <p class="ed-body">
+              This space is structured for your published child psychiatrist collaborator — including their clinical biography, book links, audio interview highlights and written guidance for parents and schools on preserving unstructured, unmonitored growth space for kids.
+            </p>
+            <button class="read-more-link" type="button" onclick="openClinicalModal()">Read more: View interview question guide &rarr;</button>
+          </article>
+
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">Adult climate psychiatrist — Clinical dialogue</h3>
+            <p class="ed-subheading is-calm">Collaborator profile — Solastalgia, burnout and adult agency</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Addressing environmental grief, workplace monitoring stress and vocational uncertainty in adults.
+            </p>
+            <p class="ed-body">
+              Structured for your published adult psychiatrist collaborator — pairing book references and extended YouTube video links with clinical strategies that turn overwhelming systemic threats into manageable local action.
+            </p>
+            <button class="read-more-link" type="button" onclick="openClinicalModal()">Read more: View interview question guide &rarr;</button>
+          </article>
+        </div>
+
+        <!-- Shared Playbook: Graduated Boundaries (Non-Polarizing) -->
+        <div style="margin-top:48px;">
+          <h3 class="panel-title-serif ed-heading">Shared playbook for staying independent</h3>
+          <p class="ed-subheading is-calm">Graduated boundaries — No all-or-nothing withdrawal required</p>
+          <p class="ed-body">
+            Most people rely on digital platforms for work and civic life. Protecting mental health and consent works best through realistic separation rather than quitting technology completely.
+          </p>
+
+          <div class="playbook-grid">
+            <div class="playbook-card">
+              <h4 class="panel-title-serif ed-heading" style="font-size:1.4rem;">1. Separate broadcast from intimate life</h4>
+              <p class="ed-subheading is-calm">Contextual integrity</p>
+              <p class="ed-body" style="font-size:14px;">
+                Use online tools intentionally for logistics, discovery and public work, while keeping grief, health worries, family archives and half-formed thoughts off engagement platforms and commercial chatbots.
+              </p>
+            </div>
+            <div class="playbook-card">
+              <h4 class="panel-title-serif ed-heading" style="font-size:1.4rem;">2. Keep light tools local</h4>
+              <p class="ed-subheading is-calm">Bridge to Issue 1 (Intelligence Per Watt)</p>
+              <p class="ed-body" style="font-size:14px;">
+                When AI assistance is helpful, running compact models and personal notes directly on your own hardware protects privacy while cutting centralized data center energy demand.
+              </p>
+            </div>
+            <div class="playbook-card">
+              <h4 class="panel-title-serif ed-heading" style="font-size:1.4rem;">3. Invest in what cannot be scraped</h4>
+              <p class="ed-subheading is-calm">Bridge to Issue 3 (Local economies)</p>
+              <p class="ed-body" style="font-size:14px;">
+                Anchor long-term relevance in embodied skills, in-person community trust, domain judgment and regional craft — capabilities an automated statistical model cannot replace.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHICAL SPINE & YOUTUBE COMPANION -->
+    <section class="alt-band" id="philosophy">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Philosophical boundaries for tools and attention</h2>
+          <p class="ed-subheading is-calm">Historical and living thinkers — Off-site YouTube companion</p>
+          <p class="ed-deck">
+            Six philosophers offer clear, non-partisan language for setting boundaries with technology — brought to life off-site through cut-paper animation and commentary.
+          </p>
+        </div>
+
+        <div class="phil-grid">
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Helen Nissenbaum</h3>
+            <p class="ed-subheading is-calm">Living — Contextual Integrity</p>
+            <p class="ed-body" style="font-size:14px;">
+              Privacy does not mean disappearing off the grid; it means information shared in a health, classroom or friendship context stays within that context’s norms.
+            </p>
+          </div>
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">C. Thi Nguyen</h3>
+            <p class="ed-subheading is-calm">Living — Value Capture</p>
+            <p class="ed-body" style="font-size:14px;">
+              Explains how simplified platform metrics, engagement counts and AI helpfulness scores gradually narrow human curiosity and judgment.
+            </p>
+          </div>
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Shannon Vallor</h3>
+            <p class="ed-subheading is-calm">Living — The AI Mirror</p>
+            <p class="ed-body" style="font-size:14px;">
+              Shows why statistical models act as backward-looking mirrors of past data, whereas climate recovery requires forward-looking human moral imagination.
+            </p>
+          </div>
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Ivan Illich</h3>
+            <p class="ed-subheading is-calm">Historical — Convivial Tools (1973)</p>
+            <p class="ed-body" style="font-size:14px;">
+              Distinguished convivial tools that users master from centralized "radical monopolies" that deskill communities and force total dependence.
+            </p>
+          </div>
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Hannah Arendt</h3>
+            <p class="ed-subheading is-calm">Historical — Public Action (1958)</p>
+            <p class="ed-body" style="font-size:14px;">
+              Warned against flattening human beings into predictable statistical behavior rather than preserving spaces for genuine new beginnings among equals.
+            </p>
+          </div>
+          <div class="phil-card">
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Simone Weil</h3>
+            <p class="ed-subheading is-calm">Historical — Attention and Roots (1949)</p>
+            <p class="ed-body" style="font-size:14px;">
+              Treated unhurried attention as a core human faculty and examined how speed-driven industrial systems uproot people from place and memory.
+            </p>
+          </div>
+        </div>
+
+        <div class="youtube-banner">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="70" height="70" fill="#FAF7F0" stroke="#141614" stroke-width="1.5"/>
+            <circle cx="36" cy="27" r="11" fill="#D9B44A" stroke="#141614" stroke-width="1.5"/>
+            <path d="M18 62 L26 40 L46 40 L54 62 Z" fill="#B83D22" stroke="#141614" stroke-width="1.5"/>
+            <line x1="36" y1="4" x2="36" y2="16" stroke="#141614" stroke-width="1.2" stroke-dasharray="2 2"/>
+          </svg>
+          <div>
+            <h3 class="panel-title-serif ed-heading" style="font-size:1.6rem;">Off-site YouTube series: Animated philosophy and extended interviews</h3>
+            <p class="ed-subheading" style="margin-bottom:8px;">Tactile cut-paper theater + contemporary commentary</p>
+            <p class="ed-body" style="font-size:14px; margin-bottom:10px;">
+              Modeled on playful cut-paper puppet theater, short episodes pair animated historical thinkers with living philosophers commenting on practical boundaries—alongside full 30- to 45-minute conversations with your child and adult psychiatrists.
+            </p>
+            <div class="ed-more-copy" id="more-yt-series" style="margin-top:8px;">
+              Linking YouTube episodes back to <code>anthropogenic.io/agency</code> lets broader audiences enter serious topics through visual craft and humor before diving into the medical journals and reverse SWOT guides on this page.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-yt-series', this)">Read more: How the YouTube link works &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lateral-footer">
+    <div class="container">
+      <span style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);">Continue across anthropogenic.io</span>
+      <div class="lateral-grid" style="margin-top:16px;">
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Return to overview</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Hub</p>
+          <p class="ed-body" style="font-size:14px;">Review how all three core issues fit together across the site.</p>
+          <a class="read-more-link" href="index.html">Back to Home &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Rural wells and infrastructure</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 1</p>
+          <p class="ed-body" style="font-size:14px;">Inspect the Equal Earth map, local compute efficiency and project monitor.</p>
+          <a class="read-more-link" href="ecology.html">Explore Issue 1 &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Cloning and creative economies</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 3</p>
+          <p class="ed-body" style="font-size:14px;">See how scraped craft and lost apprenticeships appear in the Shadow Ledger.</p>
+          <a class="read-more-link" href="index.html#issue-3">Preview Issue 3 on Home &rarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>anthropogenic.io — Issue 2: Mental health and agency</span>
+        <span>Static Cloudflare build &middot; Zero ad trackers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLINICAL INTERVIEW GUIDE MODAL -->
+  <div class="modal-backdrop" id="clinicalModal" role="dialog" aria-modal="true" aria-labelledby="clinicalModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModals()" aria-label="Close modal">&times;</button>
+      <h2 class="calm-title ed-heading" id="clinicalModalTitle" style="font-size:2rem;">Psychiatrist interview framework</h2>
+      <p class="ed-subheading is-calm">Clinical collaborations — Core questions</p>
+      <p class="ed-deck" style="font-size:1.15rem;">
+        Four focused questions designed for your recorded conversations with published child and adult climate psychiatrists.
+      </p>
+      <ol style="padding-left:20px; font-size:14.5px; color:var(--ink-soft); line-height:1.6;">
+        <li style="margin-bottom:10px;"><strong>The compounding effect:</strong> When chronic climate anxiety meets algorithmic feeds or AI companions, what changes clinically in children compared with adults?</li>
+        <li style="margin-bottom:10px;"><strong>Outsourcing reflection:</strong> What happens to identity, emotional regulation and self-trust when young people share intimate fears with engagement-driven chatbots?</li>
+        <li style="margin-bottom:10px;"><strong>Limits of automated care:</strong> Where do commercial mental health bots create risk for eco-distress or trauma, and what clinical guardrails are missing?</li>
+        <li><strong>From threat to agency:</strong> Which concrete family, school, workplace and community habits help people maintain independence and meaningful action?</li>
+      </ol>
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);">Ready for audio clips, transcripts and book links</span>
+        <button class="btn-stamp" type="button" onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const navSpokes = document.getElementById("navSpokes");
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = navSpokes.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Inline Read More toggle
+    function toggleMore(targetId, btn) {
+      const box = document.getElementById(targetId);
+      const isOpen = box.classList.toggle("is-open");
+      btn.innerHTML = isOpen ? "Show less &uarr;" : "Read more &rarr;";
+    }
+
+    // Peel Punk-Collage Frame -> Calm Intimate View
+    function togglePeel(caseNum, btn) {
+      const card = document.getElementById(`case-${caseNum}`);
+      const peeled = card.classList.toggle("is-peeled");
+      btn.textContent = peeled ? "Restore metric frame" : "Peel collage frame";
+    }
+
+    // Switch Tabs Inside Each Portrait
+    function switchFolioTab(caseNum, pane, btn) {
+      const card = document.getElementById(`case-${caseNum}`);
+      card.querySelectorAll(".folio-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.getElementById(`pane-${caseNum}-story`).classList.toggle("is-active", pane === "story");
+      document.getElementById(`pane-${caseNum}-dossier`).classList.toggle("is-active", pane === "dossier");
+    }
+
+    // Inline Psychiatrist Audio Slot Toggle
+    function toggleAudio(caseNum, btn) {
+      const box = document.getElementById(`audio-box-${caseNum}`);
+      const isPlaying = btn.classList.toggle("playing");
+      box.classList.toggle("active", isPlaying);
+      btn.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+    }
+
+    function toggleTranscript(caseNum, btn) {
+      const t = document.getElementById(`transcript-${caseNum}`);
+      const open = t.classList.toggle("is-open");
+      btn.textContent = open ? "Hide transcript" : "Transcript";
+    }
+
+    // Clinical Modal
+    function openClinicalModal() {
+      document.getElementById("clinicalModal").classList.add("open");
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-backdrop").forEach(el => el.classList.remove("open"));
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModals();
+    });
+
+    // Highlight active section in sticky progress rail on scroll
+    const railLinks = document.querySelectorAll(".rail-link");
+    const observedIds = ["case-1", "case-2", "case-3", "case-4", "case-5", "clinical-commons", "philosophy"];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          railLinks.forEach(link => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+
+    observedIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  </script>
+</body>
+</html>
