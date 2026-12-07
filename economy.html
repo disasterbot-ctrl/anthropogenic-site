@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>anthropogenic.io — Issue 3: The Shadow Ledger</title>
+  <meta name="description" content="Issue 3: Market concentration, product cloning, lost institutional memory, the global circularity value gap and regional funding pathways." />
+
+  <!-- Typography: Modernist Poster + Editorial Serif + Technical Mono + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F2EDE2;
+      --paper-light: #FAF7F0;
+      --paper-tint: #E7E0D0;
+      --ink: #141614;
+      --ink-soft: #4E534D;
+      --ink-faint: #7E837B;
+
+      --vermilion: #B83D22;
+      --vermilion-soft: rgba(184, 61, 34, 0.10);
+      --ochre: #D9B44A;
+      --ochre-soft: rgba(217, 180, 74, 0.24);
+
+      --moss: #2B5943;
+      --moss-soft: rgba(43, 89, 67, 0.11);
+      --hairline: #CCC5B5;
+
+      --font-poster: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================================
+       EDITORIAL HIERARCHY: HEADING -> SUBHEADING -> DECK -> BODY
+    ========================================================= */
+    .ed-heading {
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .ed-subheading {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin: 0 0 12px;
+    }
+
+    .ed-subheading.is-calm { color: var(--moss); }
+
+    .ed-deck {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 12px;
+      max-width: 58ch;
+    }
+
+    .ed-body {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+      max-width: 64ch;
+    }
+
+    .ed-more-copy {
+      display: none;
+      margin: 0 0 14px;
+      padding-left: 14px;
+      border-left: 2px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .ed-more-copy.is-open { display: block; }
+
+    .read-more-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .read-more-link:hover { color: var(--vermilion); }
+
+    /* =========================================================
+       TOP BAR & STICKY NAV
+    ========================================================= */
+    .edition-bar {
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 0;
+    }
+
+    .edition-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      display: inline-block;
+    }
+
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 237, 226, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-spokes {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-spokes a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-spokes a:hover,
+    .nav-spokes a.active-route {
+      color: var(--ink);
+      border-color: var(--vermilion);
+    }
+
+    .btn-stamp {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-stamp:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mobile-menu-btn { display: none; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      padding: 52px 0 56px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .breadcrumb a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.75fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    h1.poster-title {
+      font-family: var(--font-poster);
+      font-weight: 800;
+      font-size: clamp(2.9rem, 6vw, 5rem);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .hero .ed-deck {
+      font-size: 1.48rem;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .baseline-box {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      padding: 20px;
+    }
+
+    .baseline-row {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .baseline-row:first-child { padding-top: 0; }
+    .baseline-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .baseline-fig {
+      font-family: var(--font-poster);
+      font-size: 1.95rem;
+      line-height: 1;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .baseline-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* =========================================================
+       LAYER 1: INTERACTIVE SHADOW LEDGER (ABOVE vs. BELOW LINE)
+    ========================================================= */
+    .ledger-section {
+      padding: 64px 0 80px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .ledger-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      background: var(--paper-light);
+    }
+
+    .toggle-pill button {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    .toggle-pill button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .toggle-pill button.active.rebalance {
+      background: var(--moss);
+      color: var(--paper-light);
+    }
+
+    .ledger-board {
+      border: 2px solid var(--ink);
+      background: var(--paper-light);
+      padding: 26px;
+    }
+
+    .ledger-band-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ledger-row-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .ledger-cell {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ledger-cell:hover {
+      transform: translateY(-2px);
+    }
+
+    .ledger-cell.is-selected {
+      box-shadow: 4px 4px 0 var(--vermilion);
+      border-color: var(--ink);
+    }
+
+    .ledger-cell.is-shadow {
+      background: #212320;
+      color: var(--paper);
+      border-color: #212320;
+    }
+
+    .ledger-cell.is-shadow.is-selected {
+      box-shadow: 4px 4px 0 var(--ochre);
+    }
+
+    .ledger-cell.is-restored {
+      background: var(--moss-soft);
+      border-color: var(--moss);
+      color: var(--ink);
+    }
+
+    .ledger-cell.is-restored.is-selected {
+      box-shadow: 4px 4px 0 var(--moss);
+    }
+
+    .cell-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+    }
+
+    .ledger-cell.is-shadow .cell-tag { color: var(--ochre); }
+    .ledger-cell.is-restored .cell-tag { color: var(--moss); }
+
+    .cell-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .cell-note {
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+      opacity: 0.88;
+    }
+
+    .heavy-ledger-rule {
+      border: none;
+      border-top: 4px solid var(--ink);
+      margin: 22px 0;
+    }
+
+    /* Calm Inspection Drawer Beneath Ledger */
+    .ledger-detail-panel {
+      margin-top: 24px;
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .detail-callout {
+      background: var(--paper);
+      border-left: 3px solid var(--vermilion);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .detail-callout.is-calm {
+      border-left-color: var(--moss);
+      background: var(--moss-soft);
+    }
+
+    /* =========================================================
+       DEEP DIVES: 1.3 AMNESIA DIPTYCH & 1.4 LINEAR VALUE GAP
+    ========================================================= */
+    .calm-band {
+      padding: 84px 0;
+      background: var(--paper-light);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .alt-band {
+      padding: 84px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .calm-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.06;
+      margin: 0 0 8px;
+    }
+
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .editorial-panel {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+    }
+
+    .alt-band .editorial-panel {
+      background: var(--paper-light);
+    }
+
+    .panel-title-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.7rem;
+      line-height: 1.14;
+      margin: 0 0 6px;
+    }
+
+    /* Expanded 1.4 Value Gap Anchor */
+    .value-gap-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      margin-top: 32px;
+      align-items: start;
+    }
+
+    .gap-stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gap-stat-card {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--vermilion);
+      padding: 18px 20px;
+    }
+
+    .gap-stat-card.is-moss {
+      border-left-color: var(--moss);
+    }
+
+    .gap-stat-fig {
+      font-family: var(--font-poster);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================
+       LAYER 2: FIVE GLOBAL ANALYTICAL CHARTS
+    ========================================================= */
+    .chart-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 22px;
+    }
+
+    .chart-tab-btn {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .chart-tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .chart-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+      align-items: start;
+    }
+
+    .chart-svg-wrap {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 18px;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .source-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .source-list li { margin-bottom: 6px; }
+
+    /* =========================================================
+       LAYER 3: CATALYSTS & CAPITAL DIRECTORY
+    ========================================================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 24px;
+    }
+
+    .filter-btn {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .catalysts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .catalyst-card {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--moss);
+      padding: 26px;
+    }
+
+    .catalyst-card.hidden { display: none; }
+
+    .catalyst-split {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .catalyst-split h4 {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--moss);
+      margin: 0 0 6px;
+    }
+
+    .catalyst-split ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .catalyst-split li { margin-bottom: 5px; }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .lateral-footer {
+      padding: 56px 0 44px;
+      background: var(--paper-light);
+    }
+
+    .lateral-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .lateral-box {
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 20px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .ledger-row-grid,
+      .ledger-detail-panel,
+      .two-col-editorial,
+      .value-gap-grid,
+      .chart-stage,
+      .catalysts-grid,
+      .catalyst-split,
+      .lateral-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-spokes { display: none; }
+      .nav-spokes.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--paper-light);
+        border-bottom: 2px solid var(--ink);
+        padding: 18px 28px;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .mobile-menu-btn { display: inline-block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ARCHIVAL BAR -->
+  <div class="edition-bar">
+    <div class="container edition-inner">
+      <span class="edition-tag"><span class="pulse-dot" aria-hidden="true"></span> anthropogenic.io // Issue 3: Economy, trade and trust</span>
+      <span>AI Impact: Climate, Headspace and the Dismals</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="anthropogenic.io home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" stroke="#141614" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="6.5" stroke="#141614" stroke-width="1.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="#B83D22" stroke-width="1.5"/>
+        </svg>
+        anthropogenic.io
+      </a>
+
+      <ul class="nav-spokes" id="navSpokes">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ecology.html">1. Environment</a></li>
+        <li><a href="agency.html">2. Mental health</a></li>
+        <li><a href="#ledger" class="active-route">3. Shadow Ledger</a></li>
+        <li><a href="#charts">Global charts</a></li>
+        <li><a href="#catalysts">Catalysts</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a class="btn-stamp" href="#catalysts" style="text-decoration:none;">Capital pathways</a>
+        <button class="btn-stamp mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="breadcrumb"><a href="index.html">Home</a> / Issue 3 — Economy, trade and trust</span>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="poster-title ed-heading">The Shadow Ledger</h1>
+            <p class="ed-subheading">Issue 3 — Political economy, institutional memory and climate continuity</p>
+            <p class="ed-deck">
+              Standard balance sheets record AI investment and output speed above the line, leaving capital crowding out, lost worker knowledge and 25.4 trillion euros in annual linear waste uncounted below it.
+            </p>
+            <p class="ed-body">
+              Across global markets, concentrated spending on AI infrastructure is straining public trust, narrowing regional trade diversity through rapid cloning and eroding the apprenticeships and languages that carry environmental know-how forward. Rebalancing this ledger links local entrepreneurship, repair rules and patient capital with established global institutions.
+            </p>
+            <div class="ed-more-copy" id="more-hero-3">
+              This page moves through three layers: an interactive Above- vs. Below-the-Line balance sheet (Layer 1), five global economic and circularity charts (Layer 2) and a directory of organizations and investment mechanisms that multiply local impact (Layer 3).
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-hero-3', this)">Read more &rarr;</button>
+          </div>
+
+          <aside class="baseline-box" aria-label="Economic baseline figures">
+            <div class="baseline-row">
+              <span class="baseline-fig">$2.6 trillion</span>
+              <span class="baseline-label">Projected 2026 global AI spending, with over 40% of global AI venture funding concentrated in mega-deals.</span>
+            </div>
+            <div class="baseline-row">
+              <span class="baseline-fig">6.9% circular</span>
+              <span class="baseline-label">Share of global material inputs cycled back into production, leaving 25.4 trillion euros lost annually to linear waste.</span>
+            </div>
+            <div class="baseline-row">
+              <span class="baseline-fig">42% tacit memory</span>
+              <span class="baseline-label">Estimated share of institutional workplace knowledge held by individual employees rather than manuals.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYER 1: INTERACTIVE SHADOW LEDGER -->
+    <section class="ledger-section" id="ledger">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading" style="font-size:clamp(2rem,3.8vw,3rem);">Above the line, below the line</h2>
+          <p class="ed-subheading">Layer 1 — Toggle Extraction or Rebalancing, then click any row to inspect</p>
+          <p class="ed-deck">
+            Compare how headline corporate performance shifts when unpriced economic, cultural and climate liabilities are placed on the same page.
+          </p>
+        </div>
+
+        <div class="ledger-toolbar">
+          <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);" id="ledgerModeText">Mode: Current extraction ledger (1.1 to 1.4)</span>
+          <div class="toggle-pill" role="group" aria-label="Shadow Ledger mode">
+            <button type="button" id="btnExtract" class="active" onclick="setLedgerMode('extract')">Current costs (Extraction)</button>
+            <button type="button" id="btnRebalance" onclick="setLedgerMode('rebalance')">Rebalancing</button>
+          </div>
+        </div>
+
+        <div class="ledger-board">
+          <div class="ledger-band-label">
+            <strong id="aboveBandTitle">Above the line — Reported headline output</strong>
+            <span>Click any card below to open the detailed breakdown</span>
+          </div>
+          <div class="ledger-row-grid" id="aboveGrid"></div>
+
+          <hr class="heavy-ledger-rule" />
+
+          <div class="ledger-band-label">
+            <strong id="belowBandTitle">Below the line — Uncounted economic and climate liabilities</strong>
+            <span id="belowBandNote">Shadow balance sheet</span>
+          </div>
+          <div class="ledger-row-grid" id="belowGrid"></div>
+        </div>
+
+        <!-- Calm Analytical Detail Panel -->
+        <div class="ledger-detail-panel" id="ledgerDetailPanel" aria-live="polite">
+          <div>
+            <h3 class="panel-title-serif ed-heading" id="detailTitle">Row title</h3>
+            <p class="ed-subheading" id="detailSub">Subheading</p>
+            <p class="ed-deck" id="detailDeck" style="font-size:1.18rem;">Deck</p>
+            <p class="ed-body" id="detailBody">Body</p>
+          </div>
+          <div>
+            <div class="detail-callout" id="detailCallout"></div>
+            <div style="margin-top:14px;">
+              <a class="read-more-link" id="detailJumpLink" href="#charts">Read more in Layer 2 charts &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORICAL DIPTYCH FOR 1.3: ORGANIZATIONAL & LINGUISTIC AMNESIA -->
+    <section class="calm-band" id="amnesia">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">When memory and language fade, disasters repeat</h2>
+          <p class="ed-subheading is-calm">Historical context for Row 1.3 — Institutional amnesia and ecological loss</p>
+          <p class="ed-deck">
+            Replacing experienced workers, apprenticeships and local languages leaves societies unable to recognize why past safeguards existed.
+          </p>
+          <p class="ed-body">
+            Automated systems optimize for current patterns in text and spreadsheets, yet roughly 42% of practical institutional knowledge lives in human memory, regional terminology and face-to-face mentoring. When that transmission breaks, communities often repeat preventable ecological failures.
+          </p>
+        </div>
+
+        <div class="two-col-editorial">
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">Japan’s tsunami stones and three-generation memory</h3>
+            <p class="ed-subheading is-calm">Historical case — Coastal markers ignored before 2011</p>
+            <p class="ed-deck" style="font-size:1.15rem;">
+              After deadly tsunamis in 1896 and 1933, Japanese coastal villagers carved stone warnings showing exactly where not to build homes.
+            </p>
+            <p class="ed-body">
+              Disaster researchers note that collective hazard memory often fades after three generations. Post-war economic growth and confidence in modern concrete seawalls led several towns to build houses and coastal infrastructure — including facilities near Fukushima — below the ancestral stone lines.
+            </p>
+            <div class="ed-more-copy" id="more-tsunami">
+              By contrast, the hamlet of Aneyoshi kept teaching its stone warning ("Do not build any homes below this point") in local schools and civic life. During the 2011 tsunami, the town’s homes sat safely above the watermark. Technical confidence without living human memory invites repeated catastrophe.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-tsunami', this)">Read more &rarr;</button>
+          </article>
+
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">Indigenous cultural burning and language loss</h3>
+            <p class="ed-subheading is-calm">Historical case — Severed ecological grammar and megafires</p>
+            <p class="ed-deck" style="font-size:1.15rem;">
+              For millennia, Indigenous communities in California and Australia prevented catastrophic wildfires using seasonal low-intensity fire encoded in local languages.
+            </p>
+            <p class="ed-body">
+              Among nations such as the Karuk and Yurok in northern California and Aboriginal rangers in Australia, precise fire terminology, ecological timing and ceremony were passed down through spoken language and apprenticeship. Colonial displacement and blanket fire suppression severed that living transmission.
+            </p>
+            <div class="ed-more-copy" id="more-fire">
+              Over a century without cultural fire, brush and forest fuel loads roughly doubled, driving repeated megafires across western North America and Australia. Satellite sensors and AI fire predictions cannot replace returning land stewardship and living language transmission to local communities — a direct bridge back to land and water care in <a href="ecology.html" style="text-decoration:underline;">Issue 1</a>.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-fire', this)">Read more &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPANDED ANCHOR FOR 1.4: LINEAR VALUE GAP & CLIMATE CONTINUITY -->
+    <section class="alt-band" id="value-gap">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">The linear value gap and broken climate continuity</h2>
+          <p class="ed-subheading">Expanded focus on Row 1.4 — Why fragmented trade hides real production costs</p>
+          <p class="ed-deck">
+            Global supply chains separate extraction, AI computation, manufacturing and waste disposal so no continuous ledger tracks a product’s full climate cost.
+          </p>
+        </div>
+
+        <div class="value-gap-grid">
+          <div class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">How automated speed widens the value gap</h3>
+            <p class="ed-subheading" style="margin-bottom:10px;">Three broken feedback loops</p>
+            <p class="ed-deck" style="font-size:1.15rem;">
+              Faster production and 1- to 3-year hardware turnover increase material throughput while undercutting regional repair economies.
+            </p>
+            <p class="ed-body">
+              First, global trade splits responsibility across jurisdictions: raw minerals leave one continent, chips are fabricated on another, models run in subsidized server hubs and discarded electronics land elsewhere. Second, AI-accelerated design and targeted marketing push faster replacement cycles without pricing downstream pollution or health burdens.
+            </p>
+            <div class="ed-more-copy" id="more-gap">
+              Third, when linear, venture-subsidized platforms undercut local repair shops, durable-goods makers and regional circular businesses, communities lose the exact infrastructure needed to measure and prevent ongoing climate impacts across trade. Restoring continuity requires Extended Producer Responsibility (EPR) fee pools, digital material passports and strict right-to-repair standards.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-gap', this)">Read more &rarr;</button>
+          </div>
+
+          <div class="gap-stat-stack">
+            <div class="gap-stat-card">
+              <span class="gap-stat-fig">25.4 trillion euros</span>
+              <p class="ed-body" style="font-size:14px; margin:0;">
+                Avoidable annual economic value lost globally — roughly 31% of global GDP — to linear take-make-waste practices, idle assets and unpriced pollution (Circularity Gap Report 2026).
+              </p>
+            </div>
+            <div class="gap-stat-card">
+              <span class="gap-stat-fig">93.1% virgin input</span>
+              <p class="ed-body" style="font-size:14px; margin:0;">
+                Global circularity sits at just 6.9%, meaning more than nine-tenths of materials entering trade still come from new extraction.
+              </p>
+            </div>
+            <div class="gap-stat-card is-moss">
+              <span class="gap-stat-fig">~50% emissions cut</span>
+              <p class="ed-body" style="font-size:14px; margin:0;">
+                European Environment Agency estimates indicate doubling circular material use cuts climate impacts of material production roughly in half, while the ILO projects 24 million net circular jobs by 2030.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYER 2: FIVE GLOBAL ANALYTICAL CHARTS -->
+    <section class="calm-band" id="charts">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Five global charts behind the ledger</h2>
+          <p class="ed-subheading is-calm">Layer 2 — Planetary perspective on capital, circularity, labor and language</p>
+          <p class="ed-deck">
+            Select a chart below to examine global patterns beyond single-country stock market headlines.
+          </p>
+        </div>
+
+        <div class="chart-tabs" role="tablist" aria-label="Global charts selector">
+          <button class="chart-tab-btn active" onclick="switchChart(0, this)">1. Capital suction</button>
+          <button class="chart-tab-btn" onclick="switchChart(1, this)">2. Circularity gap</button>
+          <button class="chart-tab-btn" onclick="switchChart(2, this)">3. Regional burden</button>
+          <button class="chart-tab-btn" onclick="switchChart(3, this)">4. Labor and memory</button>
+          <button class="chart-tab-btn" onclick="switchChart(4, this)">5. Language and trust</button>
+        </div>
+
+        <div class="chart-stage" id="chartStage" aria-live="polite">
+          <div class="chart-svg-wrap" id="chartSvgWrap"></div>
+          <div>
+            <h3 class="panel-title-serif ed-heading" id="chartTitle">Chart title</h3>
+            <p class="ed-subheading is-calm" id="chartSub">Subheading</p>
+            <p class="ed-deck" id="chartDeck" style="font-size:1.18rem;">Deck</p>
+            <p class="ed-body" id="chartBody">Body</p>
+            <div class="ed-more-copy" id="chartSourcesWrap">
+              <strong>Sources and reports:</strong>
+              <ul class="source-list" id="chartSourcesList"></ul>
+            </div>
+            <button class="read-more-link" id="chartMoreBtn" type="button" onclick="toggleMore('chartSourcesWrap', this)">Read more: View chart sources &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYER 3: CATALYSTS & CAPITAL DIRECTORY -->
+    <section class="alt-band" id="catalysts">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Organizations and investment pathways that multiply impact</h2>
+          <p class="ed-subheading is-calm">Layer 3 — Real institutions rebalancing the ledger</p>
+          <p class="ed-deck">
+            Restoring diverse economies and continuous climate accountability relies on proven cooperative banks, cultural funds, stewardship trusts and circular infrastructure pools.
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter catalyst pathways">
+          <button class="filter-btn active" onclick="filterCatalysts('all', this)">All pathways</button>
+          <button class="filter-btn" onclick="filterCatalysts('capital', this)">3.1 Local capital</button>
+          <button class="filter-btn" onclick="filterCatalysts('creative', this)">3.2 Creative and trade</button>
+          <button class="filter-btn" onclick="filterCatalysts('knowledge', this)">3.3 Living knowledge</button>
+          <button class="filter-btn" onclick="filterCatalysts('circular', this)">3.4 Circular continuity</button>
+        </div>
+
+        <div class="catalysts-grid" id="catalystsGrid">
+          <!-- 3.1 -->
+          <article class="catalyst-card" data-cat="capital">
+            <h3 class="panel-title-serif ed-heading">Patient, place-based capital</h3>
+            <p class="ed-subheading is-calm">Row 3.1 — Rebalancing market concentration and distrust</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Directing deposits and public guarantees toward community grids, regional small businesses and non-extractive ownership.
+            </p>
+            <p class="ed-body" style="font-size:14px;">
+              Instead of funneling worker savings into opaque off-balance-sheet compute debt, public green banks and member-owned lenders use small guarantees to crowd in multiple dollars of local private credit.
+            </p>
+            <div class="catalyst-split">
+              <div>
+                <h4>Anchor organizations</h4>
+                <ul>
+                  <li>Global Alliance for Banking on Values (70+ member banks in 45+ countries)</li>
+                  <li>Coalition for Green Capital and state/municipal green banks</li>
+                  <li>Zebras Unite and steward-ownership networks</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Capital multipliers</h4>
+                <ul>
+                  <li>First-loss green bank guarantees</li>
+                  <li>Community-owned municipal green bonds</li>
+                  <li>Non-dilutive, revenue-based financing capped to cash flow</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.2 -->
+          <article class="catalyst-card" data-cat="creative">
+            <h3 class="panel-title-serif ed-heading">Regional trade and the creative economy</h3>
+            <p class="ed-subheading is-calm">Row 3.2 — Countering automated cloning and monoculture</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Protecting independent authorship, cooperative distribution and place-based craft outside elite venture networks.
+            </p>
+            <p class="ed-body" style="font-size:14px;">
+              Dedicated creative-economy impact funds and fair-trade networks give independent studios, regional software builders and artisan guilds patient capital without forcing automated scaling.
+            </p>
+            <div class="catalyst-split">
+              <div>
+                <h4>Anchor organizations</h4>
+                <ul>
+                  <li>World Fair Trade Organization (WFTO)</li>
+                  <li>Upstart Co-Lab (creative-economy impact investing)</li>
+                  <li>Platform Cooperativism Consortium (PCC)</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Capital multipliers</h4>
+                <ul>
+                  <li>Foundation Program-Related Investments (PRIs)</li>
+                  <li>Regional creative-economy coalition funds</li>
+                  <li>Collective IP licensing and provenance trusts</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.3 -->
+          <article class="catalyst-card" data-cat="knowledge">
+            <h3 class="panel-title-serif ed-heading">Living knowledge and language continuity</h3>
+            <p class="ed-subheading is-calm">Row 3.3 — Reversing organizational and ecological amnesia</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Funding human apprenticeships, multilingual conservation and Indigenous land stewardship as core infrastructure.
+            </p>
+            <p class="ed-body" style="font-size:14px;">
+              Multi-year endowments and apprenticeship procurement keep practical expertise alive across generations rather than stripping headcount for short-term automation gains.
+            </p>
+            <div class="catalyst-split">
+              <div>
+                <h4>Anchor organizations</h4>
+                <ul>
+                  <li>Endangered Languages Project and Living Tongues Institute</li>
+                  <li>Indigenous Peoples Burning Network and Firesticks Alliance</li>
+                  <li>Global Apprenticeship Network (GAN)</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Capital multipliers</h4>
+                <ul>
+                  <li>Endowed stewardship trusts and co-management contracts</li>
+                  <li>Employer apprenticeship tax credits</li>
+                  <li>Public procurement rewarding workforce knowledge retention</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.4 -->
+          <article class="catalyst-card" data-cat="circular">
+            <h3 class="panel-title-serif ed-heading">Continuous climate and waste accountability</h3>
+            <p class="ed-subheading is-calm">Row 3.4 — Closing the 25.4-trillion-euro linear value gap</p>
+            <p class="ed-deck" style="font-size:1.12rem;">
+              Attaching persistent lifecycle tracking, producer fees and repair rights across production and international trade.
+            </p>
+            <p class="ed-body" style="font-size:14px;">
+              Blended-finance circular funds turn linear disposal liabilities into regional sorting, remanufacturing and repair jobs while halving material-production emissions.
+            </p>
+            <div class="catalyst-split">
+              <div>
+                <h4>Anchor organizations</h4>
+                <ul>
+                  <li>Circle Economy Foundation and Ellen MacArthur Foundation</li>
+                  <li>International Labour Organization (ILO) and Right to Repair coalitions</li>
+                  <li>Closed Loop Partners and Circularity Capital</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Capital multipliers</h4>
+                <ul>
+                  <li>Blended-finance regional repair and recovery funds</li>
+                  <li>Mandatory Extended Producer Responsibility (EPR) fee pools</li>
+                  <li>Cross-border digital material passports</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lateral-footer">
+    <div class="container">
+      <span style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);">Continue across anthropogenic.io</span>
+      <div class="lateral-grid" style="margin-top:16px;">
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Return to overview</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Hub</p>
+          <p class="ed-body" style="font-size:14px;">Review how all three core issues connect across the site.</p>
+          <a class="read-more-link" href="index.html">Back to Home &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Language and land stewardship</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 1</p>
+          <p class="ed-body" style="font-size:14px;">Explore global supply chains, water stress and lower-impact computing paths.</p>
+          <a class="read-more-link" href="ecology.html">Explore Issue 1 &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Apprentice creators and human agency</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 2</p>
+          <p class="ed-body" style="font-size:14px;">Read the five illustrated portraits, psychiatrist commentary and reverse SWOT guides.</p>
+          <a class="read-more-link" href="agency.html">Explore Issue 2 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>anthropogenic.io — Issue 3: The Shadow Ledger</span>
+        <span>Static Cloudflare build &middot; Zero ad trackers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const navSpokes = document.getElementById("navSpokes");
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = navSpokes.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Inline Read More toggle
+    function toggleMore(targetId, btn) {
+      const box = document.getElementById(targetId);
+      const isOpen = box.classList.toggle("is-open");
+      if (targetId === "chartSourcesWrap") {
+        btn.innerHTML = isOpen ? "Hide chart sources &uarr;" : "Read more: View chart sources &rarr;";
+      } else {
+        btn.innerHTML = isOpen ? "Show less &uarr;" : "Read more &rarr;";
+      }
+    }
+
+    // =========================================================
+    // LAYER 1: INTERACTIVE SHADOW LEDGER
+    // =========================================================
+    const ledgerData = {
+      extract: {
+        modeLabel: "Mode: Current extraction ledger (1.1 to 1.4)",
+        aboveTitle: "Above the line — Reported headline output",
+        belowTitle: "Below the line — Uncounted economic and climate liabilities",
+        belowNote: "Shadow balance sheet",
+        rows: [
+          {
+            aboveTag: "1.1 Investment",
+            aboveTitle: "Concentrated AI capex",
+            aboveNote: "$2.6T global AI spend and mega-cap valuations.",
+            belowTag: "Crowding out",
+            belowTitle: "Capital starvation and shadow debt",
+            belowNote: "Other sectors starved; private credit shifted toward pensions.",
+            detailTitle: "1.1 Market concentration and capital crowding out",
+            detailSub: "Financial stability and public trust",
+            detailDeck: "Multi-trillion-dollar AI infrastructure buildouts absorb capital and construction capacity from other parts of the real economy.",
+            detailBody: "With global AI venture capital hitting $430 billion in the first half of 2026 and a projected $10.3 trillion buildout through 2032, businesses fund much of their AI spending by cutting other budgets. Data centers rose toward 9% of U.S. private nonresidential construction as clean-manufacturing projects slowed, while opaque off-balance-sheet special-purpose vehicles and private credit shift concentrated bubble risk into worker pensions and retail funds. Meanwhile, consumer trust in autonomous agents sits at roughly 36%, widening distrust in markets and political leadership.",
+            callout: "Key tension: Three AI-linked giants accounted for nearly 58% of major daily index drops in late 2026 even as over half of surveyed CEOs reported no measurable profit gain yet.",
+            jump: "#charts"
+          },
+          {
+            aboveTag: "1.2 Output",
+            aboveTitle: "Near-zero-cost cloning",
+            aboveNote: "Instant software, media and product replication.",
+            belowTag: "Narrowing loop",
+            belowTitle: "Privilege wins; diversity shrinks",
+            belowNote: "Originality loses moat; models and investors mimic templates.",
+            detailTitle: "1.2 Cloning, privilege and recursive narrowing",
+            detailSub: "Trade culture and proprietary protection",
+            detailDeck: "When AI drops the cost of copying products and styles close to zero, capital and distribution become the only advantages left.",
+            detailBody: "Generative coding and design tools allow well-funded firms to clone independent software suites, creative workflows and regional business models in weeks at deep discounts. Once craft and originality no longer defend a small business, already-privileged incumbents with marketing budgets, legal reach and distribution channels capture the market. Investors and startups then mimic the same narrow winning templates, while AI models train recursively on homogenized outputs — narrowing cultural and regional trade diversity.",
+            callout: "Bridge to Issue 2: Independent creators in Case 5 face both lost income and vocational discouragement when local styles are cloned unattributed.",
+            jump: "agency.html#case-5"
+          },
+          {
+            aboveTag: "1.3 Labor",
+            aboveTitle: "Automated headcount",
+            aboveNote: "Roughly 1 in 4 reported 2026 layoffs tagged to AI.",
+            belowTag: "Amnesia",
+            belowTitle: "Lost memory and disappearing trades",
+            belowNote: "42% tacit know-how lost; languages and warnings fade.",
+            detailTitle: "1.3 Organizational amnesia and linguistic loss",
+            detailSub: "Institutional memory and ecological continuity",
+            detailDeck: "Eliminating experienced staff and entry-level apprenticeships severs a society’s ability to remember why safeguards existed.",
+            detailBody: "Around 42% of practical company knowledge resides in individual employees rather than written files. Cutting experienced workers breaks institutional context — paradoxically making automated tools less reliable — while automating entry tasks destroys the apprenticeship ladder where younger workers build judgment. Over generations, losing local skills and place-based languages leaves communities vulnerable to repeated ecological disasters, illustrated below by Japan’s tsunami stones and suppressed cultural fire.",
+            callout: "Historical check: Disaster planners find collective hazard memory typically fades within three generations without deliberate living transmission.",
+            jump: "#amnesia"
+          },
+          {
+            aboveTag: "1.4 Trade",
+            aboveTitle: "High-velocity linearity",
+            aboveNote: "Faster product turnover across fragmented borders.",
+            belowTag: "Value gap",
+            belowTitle: "25.4 trillion euros lost annually",
+            belowNote: "6.9% global circularity; climate accountability severed.",
+            detailTitle: "1.4 The linear value gap and broken climate continuity",
+            detailSub: "Expanded focus — Circularity Gap Report 2026",
+            detailDeck: "Fragmented global trade severs cradle-to-grave climate accountability while linear waste destroys nearly a third of global GDP in value.",
+            detailBody: "The Circularity Gap Report 2026 estimates 25.4 trillion euros in avoidable annual economic value — nearly 31% of global GDP — is lost to linear take-make-waste systems, idle assets and unpriced pollution, with global circularity at just 6.9%. Automated speed and 1- to 3-year hardware replacement cycles accelerate extraction while undercutting regional repair and durable-goods alternatives.",
+            callout: "Expanded below: Scroll to the Value Gap section for the full three-part breakdown of broken climate continuity across trade.",
+            jump: "#value-gap"
+          }
+        ]
+      },
+      rebalance: {
+        modeLabel: "Mode: Rebalancing ledger (3.1 to 3.4)",
+        aboveTitle: "Above the line — Durable regional and civic value",
+        belowTitle: "Restored foundation — Catalysts and capital multipliers",
+        belowNote: "Real institutions and funding models",
+        rows: [
+          {
+            aboveTag: "3.1 Capital",
+            aboveTitle: "Patient regional credit",
+            aboveNote: "Local grids, small businesses and transparent public books.",
+            belowTag: "GABV and green banks",
+            belowTitle: "Green bonds and steady loans",
+            belowNote: "Public first-loss guarantees crowding in community credit.",
+            detailTitle: "3.1 Redirecting capital to the real economy",
+            detailSub: "Rebalancing Row 1.1",
+            detailDeck: "Green banks, values-based regional lenders and steward-ownership models keep capital serving physical infrastructure and small firms.",
+            detailBody: "Rather than subsidizing concentrated data center speculation, public first-loss guarantees lower borrowing risk so community green bonds and member-owned banks can fund clean grids, retrofits and local enterprises. Non-dilutive, revenue-based financing lets businesses grow profitably without forcing layoffs or monopoly buyouts.",
+            callout: "Impact multiplier: Every dollar of green-bank catalytic guarantee typically mobilizes multiple dollars of private and community lending.",
+            jump: "#catalysts"
+          },
+          {
+            aboveTag: "3.2 Trade",
+            aboveTitle: "Plural craft and enterprise",
+            aboveNote: "Regional trade diversity and protected authorship.",
+            belowTag: "WFTO / Upstart Co-Lab",
+            belowTitle: "Creative funds and licensing",
+            belowNote: "Fair-trade verification, PRIs and co-op attribution trusts.",
+            detailTitle: "3.2 Protecting trade diversity and creative authorship",
+            detailSub: "Rebalancing Row 1.2",
+            detailDeck: "Creative-economy impact funds, fair-trade networks and guild licensing restore viable moats for regional and independent creators.",
+            detailBody: "Foundation Program-Related Investments (PRIs) and creative-economy coalition funds supply patient capital to independent media, regional makers and platform cooperatives. Collective IP licensing and provenance attribution allow artists and local developers to set explicit terms instead of losing work to uncompensated cloning.",
+            callout: "Bridge to Issue 2: Gives young apprentices and regional artists durable income paths outside extractive scraping.",
+            jump: "#catalysts"
+          },
+          {
+            aboveTag: "3.3 Memory",
+            aboveTitle: "Living training and tongues",
+            aboveNote: "Funded apprenticeships and place-based knowledge.",
+            belowTag: "GAN and Firesticks",
+            belowTitle: "Stewardship trusts and credits",
+            belowNote: "Endowed land care and workforce retention procurement.",
+            detailTitle: "3.3 Rebuilding apprenticeships and ecological memory",
+            detailSub: "Rebalancing Row 1.3",
+            detailDeck: "Paid mentorship pipelines and endowed Indigenous stewardship trusts treat human memory as critical climate infrastructure.",
+            detailBody: "Employer apprenticeship tax credits and public contracts rewarding knowledge retention rebuild the bridge between senior practitioners and younger workers. Multi-year co-management contracts and language preservation initiatives fund living communities to maintain fire-adapted forests and local hazard literacy across generations.",
+            callout: "Core principle: Restrict automated tools to subordinate documentation rather than replacing the living people who hold context.",
+            jump: "#catalysts"
+          },
+          {
+            aboveTag: "3.4 Loops",
+            aboveTitle: "Repair and closed-loop trade",
+            aboveNote: "Continuous cradle-to-cradle impact assessment.",
+            belowTag: "Circle / EPR funds",
+            belowTitle: "Blended finance and passports",
+            belowNote: "Mandatory producer fees funding local repair hubs.",
+            detailTitle: "3.4 Closing the 25.4-trillion-euro linear value gap",
+            detailSub: "Rebalancing Row 1.4",
+            detailDeck: "Mandatory producer responsibility fees, digital material passports and blended circular funds keep climate accountability intact.",
+            detailBody: "Instead of fragmented, honor-system corporate pledges, Extended Producer Responsibility (EPR) collects end-of-life fees upfront and channels them into regional sorting, remanufacturing and right-to-repair infrastructure. Doubling circular material use roughly halves material-production climate impacts while building durable local jobs.",
+            callout: "Employment dividend: The International Labour Organization projects 24 million net new jobs globally by 2030 under decent-work circular transitions.",
+            jump: "#catalysts"
+          }
+        ]
+      }
+    };
+
+    let currentLedgerMode = "extract";
+    let currentLedgerRow = 0;
+
+    function setLedgerMode(mode) {
+      currentLedgerMode = mode;
+      const btnEx = document.getElementById("btnExtract");
+      const btnRe = document.getElementById("btnRebalance");
+      if (mode === "rebalance") {
+        btnEx.classList.remove("active");
+        btnRe.classList.add("active", "rebalance");
+      } else {
+        btnRe.classList.remove("active", "rebalance");
+        btnEx.classList.add("active");
+      }
+      renderLedger();
+    }
+
+    function selectLedgerRow(idx) {
+      currentLedgerRow = idx;
+      renderLedger();
+    }
+
+    function renderLedger() {
+      const ds = ledgerData[currentLedgerMode];
+      const isRebalance = currentLedgerMode === "rebalance";
+      document.getElementById("ledgerModeText").textContent = ds.modeLabel;
+      document.getElementById("aboveBandTitle").textContent = ds.aboveTitle;
+      document.getElementById("belowBandTitle").textContent = ds.belowTitle;
+      document.getElementById("belowBandNote").textContent = ds.belowNote;
+
+      document.getElementById("aboveGrid").innerHTML = ds.rows.map((r, i) => `
+        <button type="button" class="ledger-cell ${i === currentLedgerRow ? "is-selected" : ""}" onclick="selectLedgerRow(${i})">
+          <div>
+            <span class="cell-tag">${r.aboveTag}</span>
+            <h3 class="cell-title">${r.aboveTitle}</h3>
+          </div>
+          <p class="cell-note">${r.aboveNote}</p>
+        </button>
+      `).join("");
+
+      document.getElementById("belowGrid").innerHTML = ds.rows.map((r, i) => `
+        <button type="button" class="ledger-cell ${isRebalance ? "is-restored" : "is-shadow"} ${i === currentLedgerRow ? "is-selected" : ""}" onclick="selectLedgerRow(${i})">
+          <div>
+            <span class="cell-tag">${r.belowTag}</span>
+            <h3 class="cell-title">${r.belowTitle}</h3>
+          </div>
+          <p class="cell-note">${r.belowNote}</p>
+        </button>
+      `).join("");
+
+      const active = ds.rows[currentLedgerRow];
+      document.getElementById("detailTitle").textContent = active.detailTitle;
+      document.getElementById("detailSub").textContent = active.detailSub;
+      document.getElementById("detailDeck").textContent = active.detailDeck;
+      document.getElementById("detailBody").textContent = active.detailBody;
+
+      const callout = document.getElementById("detailCallout");
+      callout.className = `detail-callout ${isRebalance ? "is-calm" : ""}`;
+      callout.textContent = active.callout;
+
+      const jumpLink = document.getElementById("detailJumpLink");
+      jumpLink.href = active.jump;
+    }
+
+    // =========================================================
+    // LAYER 2: FIVE GLOBAL CHARTS (ZERO-DEPENDENCY SVG)
+    // =========================================================
+    const globalCharts = [
+      {
+        title: "Global capital suction vs. real-economy funding",
+        sub: "Chart 1 — Venture concentration and crowding out",
+        deck: "Over 40% of global AI venture funding went into a handful of mega-deals in 2026 while non-AI sectors faced tighter credit.",
+        body: "Global AI spending reached an estimated $2.6 trillion in 2026, with H1 2026 venture funding hitting $430 billion — far above all of 2025. Business surveys indicate roughly two-thirds of corporate AI technology spending is funded by cutting other budgets, pulling capital and construction capacity away from physical clean grids and regional small businesses.",
+        sources: [
+          "Goldman Sachs Research (Aug 2026): Global AI capex and corporate crowding-out analysis.",
+          "Brookings Institution / Columbia SIPA (Fall 2026): $10.3 trillion 2025–2032 AI buildout and private-credit SPV study.",
+          "Global Venture Capital Reports (H1 2026): Mega-deal concentration metrics."
+        ],
+        svg: `
+          <svg viewBox="0 0 520 270" role="img" aria-label="Bar chart comparing global AI venture surge from 2023 to H1 2026 and crowding-out share">
+            <rect width="520" height="270" fill="#FAF7F0"/>
+            <text x="18" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">GLOBAL AI VENTURE INVESTMENT (BILLIONS USD)</text>
+            <line x1="56" y1="215" x2="488" y2="215" stroke="#141614" stroke-width="1.5"/>
+            <!-- 2023: ~98B -->
+            <rect x="86" y="176" width="58" height="39" fill="#D5CCB8" stroke="#141614" stroke-width="1.2"/>
+            <text x="115" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">$98B</text>
+            <text x="115" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4E534D">2023</text>
+            <!-- 2024: ~145B -->
+            <rect x="184" y="157" width="58" height="58" fill="#D5CCB8" stroke="#141614" stroke-width="1.2"/>
+            <text x="213" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">$145B</text>
+            <text x="213" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4E534D">2024</text>
+            <!-- 2025: $254B -->
+            <rect x="282" y="114" width="58" height="101" fill="#4E534D" stroke="#141614" stroke-width="1.2"/>
+            <text x="311" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">$254B</text>
+            <text x="311" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4E534D">2025 (Full)</text>
+            <!-- H1 2026: $430B -->
+            <rect x="380" y="46" width="58" height="169" fill="#B83D22" stroke="#141614" stroke-width="1.5"/>
+            <text x="409" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#B83D22">$430B</text>
+            <text x="409" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#141614">H1 2026</text>
+            <text x="56" y="256" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">Note: ~66% of corporate AI IT spend funded by cutting other internal budgets.</text>
+          </svg>
+        `
+      },
+      {
+        title: "Global circularity and the 25.4-trillion-euro value gap",
+        sub: "Chart 2 — Material inputs and annual linear loss",
+        deck: "Only 6.9% of materials entering the global economy are circular, leaving 93.1% reliant on new extraction.",
+        body: "The Circularity Gap Report 2026 pairs physical material flows with economic accounting for the first time, finding roughly 1 euro in value is lost to linear waste, idle capacity and unpriced health or climate harm for every 3 euros of global GDP created.",
+        sources: [
+          "Circle Economy and Deloitte (2026): Circularity Gap Report — The Value Gap.",
+          "European Environment Agency (2025–2026): Material-production emissions under doubled circularity."
+        ],
+        svg: `
+          <svg viewBox="0 0 520 270" role="img" aria-label="Proportional chart showing 93.1 percent virgin inputs vs 6.9 percent circular inputs and 31 percent GDP value gap">
+            <rect width="520" height="270" fill="#FAF7F0"/>
+            <text x="18" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">GLOBAL MATERIAL INPUTS (CIRCULARITY GAP REPORT 2026)</text>
+            <!-- Stacked Horizontal Bar 1: Material Inputs -->
+            <rect x="24" y="54" width="440" height="44" fill="#212320" stroke="#141614" stroke-width="1.5"/>
+            <rect x="432" y="54" width="32" height="44" fill="#2B5943" stroke="#141614" stroke-width="1.5"/>
+            <text x="34" y="81" font-family="IBM Plex Mono, monospace" font-size="12" fill="#FAF7F0">93.1% VIRGIN EXTRACTION</text>
+            <text x="466" y="114" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2B5943">6.9% CIRCULAR</text>
+            <!-- Stacked Horizontal Bar 2: Annual Value Gap -->
+            <text x="18" y="152" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">ANNUAL VALUE LOST TO LINEAR WASTE (~31% OF GLOBAL GDP)</text>
+            <rect x="24" y="168" width="440" height="44" fill="#E7E0D0" stroke="#141614" stroke-width="1.5"/>
+            <rect x="24" y="168" width="136" height="44" fill="#B83D22" stroke="#141614" stroke-width="1.5"/>
+            <text x="34" y="195" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FAF7F0">25.4T EUROS LOST</text>
+            <text x="172" y="195" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4E534D">RETAINED GLOBAL ECONOMIC OUTPUT</text>
+            <text x="24" y="244" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">Doubling circular material use cuts material-production emissions by ~50% (EEA).</text>
+          </svg>
+        `
+      },
+      {
+        title: "Where AI value concentrates vs. where ecological burdens land",
+        sub: "Chart 3 — Global asymmetry across supply chains",
+        deck: "Equity gains, intellectual property rents and frontier model ownership cluster in a few hubs while extraction and e-waste spread globally.",
+        body: "North America and parts of East Asia and Europe capture the vast majority of AI equity appreciation and licensing revenue, while lithium, copper and rare-earth extraction, water competition and downstream electronic waste disposal fall disproportionately on regions in the Global South.",
+        sources: [
+          "U.N. University (UNU-INWEH, June 2026): Upstream extraction and downstream e-waste equity analysis.",
+          "UNCTAD Digital Economy Report: Cross-border value capture and data concentration."
+        ],
+        svg: `
+          <svg viewBox="0 0 520 270" role="img" aria-label="Comparison chart of global value capture versus ecological supply-chain burden">
+            <rect width="520" height="270" fill="#FAF7F0"/>
+            <text x="18" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">ASYMMETRIC GLOBAL DISTRIBUTION ACROSS THE AI STACK</text>
+            <!-- Row 1 -->
+            <text x="24" y="64" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141614">AI EQUITY AND IP RENTS</text>
+            <rect x="24" y="72" width="380" height="24" fill="#141614"/>
+            <rect x="404" y="72" width="84" height="24" fill="#D5CCB8" stroke="#141614"/>
+            <text x="32" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FAF7F0">NORTH AMERICA / EAST ASIA HUBS (~82%)</text>
+            <!-- Row 2 -->
+            <text x="24" y="128" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141614">CRITICAL MINERAL EXTRACTION</text>
+            <rect x="24" y="136" width="110" height="24" fill="#D5CCB8" stroke="#141614"/>
+            <rect x="134" y="136" width="354" height="24" fill="#B83D22"/>
+            <text x="144" y="152" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FAF7F0">LATIN AMERICA / AFRICA / GLOBAL SOUTH (~76%)</text>
+            <!-- Row 3 -->
+            <text x="24" y="192" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141614">EXPORTED E-WASTE &amp; INFORMAL RECOVERY</text>
+            <rect x="24" y="200" width="96" height="24" fill="#D5CCB8" stroke="#141614"/>
+            <rect x="120" y="200" width="368" height="24" fill="#B83D22"/>
+            <text x="130" y="216" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FAF7F0">WEST AFRICA / SOUTH &amp; SE ASIA CORRIDORS</text>
+            <text x="24" y="252" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">Shows structural mismatch between financial returns and physical ecological costs.</text>
+          </svg>
+        `
+      },
+      {
+        title: "Workforce cuts, apprenticeships and tacit knowledge loss",
+        sub: "Chart 4 — Erosion of institutional memory",
+        deck: "AI-attributed corporate layoffs rose more than fourfold in 2026 even as entry-level apprenticeships narrowed.",
+        body: "Roughly 25.9% of reported corporate layoffs in 2026 cited AI automation, compared with under 6% in 2025. Because roughly 42% of practical institutional memory resides with individual staff, aggressive cuts erode the mentoring pipelines needed to train future engineers, managers and climate planners.",
+        sources: [
+          "Workforce Restructuring Trackers (2026): Share of layoffs attributed to AI automation.",
+          "MIT / CIO / Management Science (2026): Organizational amnesia and disappearing apprenticeship studies."
+        ],
+        svg: `
+          <svg viewBox="0 0 520 270" role="img" aria-label="Chart showing AI-attributed share of layoffs jumping from 2025 to 2026 and 42 percent tacit employee knowledge">
+            <rect width="520" height="270" fill="#FAF7F0"/>
+            <text x="18" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">AUTOMATION CUTS AND TACIT KNOWLEDGE EXPOSURE</text>
+            <line x1="40" y1="210" x2="480" y2="210" stroke="#141614" stroke-width="1.5"/>
+            <!-- 2025 layoffs -->
+            <rect x="76" y="180" width="84" height="30" fill="#D5CCB8" stroke="#141614"/>
+            <text x="118" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">~5.8%</text>
+            <text x="118" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">2025 AI-TAGGED CUTS</text>
+            <!-- 2026 layoffs -->
+            <rect x="216" y="102" width="84" height="108" fill="#B83D22" stroke="#141614" stroke-width="1.5"/>
+            <text x="258" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#B83D22">25.9%</text>
+            <text x="258" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#141614">2026 AI-TAGGED CUTS</text>
+            <!-- Tacit knowledge -->
+            <rect x="356" y="54" width="84" height="156" fill="#212320" stroke="#141614"/>
+            <text x="398" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">42%</text>
+            <text x="398" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">TACIT STAFF MEMORY</text>
+            <text x="40" y="254" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">4.5x rise in AI-cited workforce reductions threatens long-term operational context.</text>
+          </svg>
+        `
+      },
+      {
+        title: "Language dominance and the public trust deficit",
+        sub: "Chart 5 — Cultural narrowing and civic skepticism",
+        deck: "Over 90% of major AI training text comes from a small fraction of the world’s 7,000+ languages while public data trust lags.",
+        body: "Concentrating digital tools around English and a handful of global languages sidelines thousands of regional tongues that carry local agricultural, ecological and historical knowledge. Simultaneously, MIT research in 2026 found only 36% of consumers trust autonomous AI systems with their data — even as national permitting speeds ahead of public oversight.",
+        sources: [
+          "MIT Sloan / Public Trust Surveys (2026): Consumer trust in agentic AI data handling.",
+          "UNESCO / Endangered Languages Project: Digital language representation vs. global linguistic diversity."
+        ],
+        svg: `
+          <svg viewBox="0 0 520 270" role="img" aria-label="Chart contrasting digital training language concentration with 36 percent public trust in agentic AI">
+            <rect width="520" height="270" fill="#FAF7F0"/>
+            <text x="18" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141614">LINGUISTIC CONCENTRATION AND PUBLIC TRUST</text>
+            <!-- Gauge 1 -->
+            <text x="24" y="64" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141614">MAJOR AI CORPUS COVERAGE VS. 7,000+ LIVING LANGUAGES</text>
+            <rect x="24" y="74" width="460" height="28" fill="#212320"/>
+            <rect x="448" y="74" width="36" height="28" fill="#2B5943"/>
+            <text x="34" y="92" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#FAF7F0">TOP ~20 DOMINANT LANGUAGES (&gt;90% OF WEB TEXT)</text>
+            <!-- Gauge 2 -->
+            <text x="24" y="142" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141614">PUBLIC TRUST IN AUTONOMOUS AI DATA HANDLING (MIT 2026)</text>
+            <rect x="24" y="152" width="166" height="28" fill="#2B5943" stroke="#141614"/>
+            <rect x="190" y="152" width="294" height="28" fill="#E7E0D0" stroke="#141614"/>
+            <text x="34" y="170" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#FAF7F0">36% TRUST</text>
+            <text x="204" y="170" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#4E534D">64% SKEPTICAL OR UNCERTAIN</text>
+            <text x="24" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E534D">Over 70% of surveyed U.S. voters favor guardrails on data center expansion pace.</text>
+          </svg>
+        `
+      }
+    ];
+
+    let currentChart = 0;
+
+    function switchChart(idx, btn) {
+      currentChart = idx;
+      document.querySelectorAll(".chart-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderChart();
+    }
+
+    function renderChart() {
+      const c = globalCharts[currentChart];
+      document.getElementById("chartSvgWrap").innerHTML = c.svg;
+      document.getElementById("chartTitle").textContent = c.title;
+      document.getElementById("chartSub").textContent = c.sub;
+      document.getElementById("chartDeck").textContent = c.deck;
+      document.getElementById("chartBody").textContent = c.body;
+      document.getElementById("chartSourcesList").innerHTML = c.sources.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("chartSourcesWrap").classList.remove("is-open");
+      document.getElementById("chartMoreBtn").innerHTML = "Read more: View chart sources &rarr;";
+    }
+
+    // =========================================================
+    // LAYER 3: FILTER CATALYSTS & CAPITAL
+    // =========================================================
+    function filterCatalysts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".catalyst-card").forEach(card => {
+        card.classList.toggle("hidden", !(cat === "all" || card.dataset.cat === cat));
+      });
+    }
+
+    // Initial render
+    renderLedger();
+    renderChart();
+  </script>
+</body>
+</html>
