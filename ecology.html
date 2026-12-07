@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>anthropogenic.io — Issue 1: Environment and Energy</title>
+  <meta name="description" content="Issue 1: The physical footprint of AI — supply chains, water and grid strain, historical parallels and lower-impact computing paths." />
+
+  <!-- Typography: Modernist Poster + Editorial Serif + Technical Mono + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #F2EDE2;
+      --paper-light: #FAF7F0;
+      --paper-tint: #E7E0D0;
+      --ink: #141614;
+      --ink-soft: #4E534D;
+      --ink-faint: #7E837B;
+
+      --vermilion: #B83D22;
+      --vermilion-soft: rgba(184, 61, 34, 0.10);
+      --ochre: #D9B44A;
+      --ochre-soft: rgba(217, 180, 74, 0.22);
+
+      --moss: #2B5943;
+      --moss-soft: rgba(43, 89, 67, 0.11);
+      --hairline: #CCC5B5;
+
+      --font-poster: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================================
+       EDITORIAL HIERARCHY: HEADING -> SUBHEADING -> DECK -> BODY
+    ========================================================= */
+    .ed-heading {
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .ed-subheading {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin: 0 0 12px;
+    }
+
+    .ed-subheading.is-calm {
+      color: var(--moss);
+    }
+
+    .ed-deck {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 12px;
+      max-width: 58ch;
+    }
+
+    .ed-body {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+      max-width: 64ch;
+    }
+
+    .ed-more-copy {
+      display: none;
+      margin: 0 0 14px;
+      padding-left: 14px;
+      border-left: 2px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .ed-more-copy.is-open { display: block; }
+
+    .read-more-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .read-more-link:hover { color: var(--vermilion); }
+
+    /* =========================================================
+       TOP BAR & STICKY NAV
+    ========================================================= */
+    .edition-bar {
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 0;
+    }
+
+    .edition-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      display: inline-block;
+    }
+
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 237, 226, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-spokes {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-spokes a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-spokes a:hover,
+    .nav-spokes a.active-route {
+      color: var(--ink);
+      border-color: var(--vermilion);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-stamp {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-stamp:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mobile-menu-btn { display: none; }
+
+    /* =========================================================
+       HERO SECTION (SOCIAL-REALIST OUTER SURFACE)
+    ========================================================= */
+    .hero {
+      padding: 52px 0 56px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .breadcrumb a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.75fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    h1.poster-title {
+      font-family: var(--font-poster);
+      font-weight: 800;
+      font-size: clamp(2.9rem, 6vw, 5rem);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .hero .ed-deck {
+      font-size: 1.5rem;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    /* Key Metrics Strip (Factual Baseline) */
+    .baseline-box {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      padding: 20px;
+    }
+
+    .baseline-row {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .baseline-row:first-child { padding-top: 0; }
+    .baseline-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .baseline-fig {
+      font-family: var(--font-poster);
+      font-size: 1.95rem;
+      line-height: 1;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .baseline-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* =========================================================
+       GLOBAL MAP WORKBENCH (POSTER -> CALM JAPANESE FOLIO)
+    ========================================================= */
+    .map-section {
+      padding: 64px 0 80px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .map-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 22px;
+    }
+
+    .map-tab-btn {
+      background: var(--paper-light);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .map-tab-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .map-tab-btn.active[data-tab="solutions"] {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: var(--paper-light);
+    }
+
+    .map-tab-btn.active[data-tab="inferior"] {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--paper-light);
+    }
+
+    .map-workbench {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Outer Social-Realist Map Frame */
+    .carto-frame {
+      background: #E6DFCE;
+      border: 2px solid var(--ink);
+      padding: 18px;
+    }
+
+    .carto-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .map-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1.5px solid var(--ink);
+      background: #F4EFE3;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-pin:hover circle.pin-core,
+    .map-pin.is-selected circle.pin-core {
+      stroke-width: 2.5;
+    }
+
+    .map-pin.is-selected circle.pin-halo {
+      opacity: 1;
+    }
+
+    .pin-halo {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .carto-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .pin-quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ink-faint);
+    }
+
+    .pin-chip {
+      background: var(--paper-light);
+      border: 1px solid var(--ink);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .pin-chip.is-selected {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Inner Calm Japanese Analytical Inspection Folio */
+    .inspection-folio {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .folio-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .onion-levels {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .level-btn {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .level-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .folio-stat-box {
+      background: var(--paper);
+      border-left: 3px solid var(--vermilion);
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+
+    .folio-stat-box.is-calm {
+      border-left-color: var(--moss);
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .source-list li { margin-bottom: 6px; }
+
+    /* =========================================================
+       HISTORICAL PARALLELS & SOLUTIONS (CALM MA & KANSO)
+    ========================================================= */
+    .calm-band {
+      padding: 84px 0;
+      background: var(--paper-light);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .alt-band {
+      padding: 84px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .calm-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.06;
+      margin: 0 0 8px;
+    }
+
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .editorial-panel {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 28px;
+    }
+
+    .alt-band .editorial-panel {
+      background: var(--paper-light);
+    }
+
+    .panel-title-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.14;
+      margin: 0 0 6px;
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .layer-card {
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .layer-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.16;
+      margin: 0 0 6px;
+    }
+
+    .horizon-callout {
+      margin-top: 36px;
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--moss);
+    }
+
+    /* =========================================================
+       ONGOING PROJECT MONITOR TABLE
+    ========================================================= */
+    .monitor-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 28px 0 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .monitor-table-wrap {
+      border: 1px solid var(--hairline);
+      background: var(--paper-light);
+      overflow-x: auto;
+    }
+
+    table.monitor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    table.monitor-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      padding: 13px 16px;
+      border-bottom: 1.5px solid var(--ink);
+      background: var(--paper-tint);
+      white-space: nowrap;
+    }
+
+    table.monitor-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+
+    table.monitor-table td strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .status-badge.flag {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+    }
+
+    .status-badge.clean {
+      border-color: var(--moss);
+      color: var(--moss);
+      background: var(--moss-soft);
+    }
+
+    /* =========================================================
+       CROSS-SPOKE NAVIGATION & FOOTER
+    ========================================================= */
+    .lateral-footer {
+      padding: 56px 0 44px;
+      background: var(--paper-light);
+    }
+
+    .lateral-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .lateral-box {
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 20px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================
+       MODAL
+    ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 20, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      max-width: 660px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      width: 32px;
+      height: 32px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .map-workbench,
+      .two-col-editorial,
+      .three-col-grid,
+      .lateral-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-spokes { display: none; }
+      .nav-spokes.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--paper-light);
+        border-bottom: 2px solid var(--ink);
+        padding: 18px 28px;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .mobile-menu-btn { display: inline-block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ARCHIVAL BAR -->
+  <div class="edition-bar">
+    <div class="container edition-inner">
+      <span class="edition-tag"><span class="pulse-dot" aria-hidden="true"></span> anthropogenic.io // Issue 1: Environment and energy</span>
+      <span>AI Impact: Climate, Headspace and the Dismals</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="anthropogenic.io home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" stroke="#141614" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="6.5" stroke="#141614" stroke-width="1.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="#B83D22" stroke-width="1.5"/>
+        </svg>
+        anthropogenic.io
+      </a>
+
+      <ul class="nav-spokes" id="navSpokes">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#map-section" class="active-route">Global map</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#monitor">Project monitor</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn-stamp" type="button" onclick="openMonitorModal()">Submit data</button>
+        <button class="btn-stamp mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="breadcrumb"><a href="index.html">Home</a> / Issue 1 — Environment and energy</span>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="poster-title ed-heading">The physical footprint of AI</h1>
+            <p class="ed-subheading">Issue 1 — Environment, energy and supply chains</p>
+            <p class="ed-deck">
+              Every prompt, search and model training run depends on mineral mines, semiconductor plants, power grids and freshwater supplies.
+            </p>
+            <p class="ed-body">
+              Although individual AI tasks now require far less electricity than they did three years ago, widespread deployment and multi-step reasoning models have pushed total data center demand sharply higher. In many regions, slow grid connections have led operators to rely on on-site fossil-fuel generation and heavy cooling withdrawals.
+            </p>
+            <div class="ed-more-copy" id="more-hero-1">
+              At the same time, rapid 1- to 3-year hardware replacement cycles expand electronic waste streams and shift extraction and disposal burdens onto lower-income regions. Lower-impact paths exist, provided compute demand is matched to the scale of the task.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-hero-1', this)">Read more &rarr;</button>
+          </div>
+
+          <aside class="baseline-box" aria-label="Measured global indicators">
+            <div class="baseline-row">
+              <span class="baseline-fig">+17% in 2025</span>
+              <span class="baseline-label">Rise in global data center electricity use, projected to reach roughly 945 terawatt-hours by 2030 (IEA).</span>
+            </div>
+            <div class="baseline-row">
+              <span class="baseline-fig">30 times more</span>
+              <span class="baseline-label">Average power used by reasoning models compared with standard responses across tested benchmarks.</span>
+            </div>
+            <div class="baseline-row">
+              <span class="baseline-fig">2.5M metric tons</span>
+              <span class="baseline-label">Projected annual AI-related electronic waste by 2030 alongside growing watershed competition (U.N. University).</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EQUAL EARTH GLOBAL MAP -->
+    <section class="map-section" id="map-section">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading" style="font-size:clamp(2rem,3.8vw,3rem);">Mapping the supply chain and its alternatives</h2>
+          <p class="ed-subheading">Equal Earth projection — Select a tab and click any site</p>
+          <p class="ed-deck">
+            Use the three tabs below to compare supply-chain impacts, unregulated buildouts and lower-impact engineering paths across the globe.
+          </p>
+        </div>
+
+        <div class="map-tabs" role="tablist" aria-label="Global map layers">
+          <button class="map-tab-btn active" role="tab" aria-selected="true" data-tab="supply" onclick="switchMapTab('supply')">A. Supply-chain footprint</button>
+          <button class="map-tab-btn" role="tab" aria-selected="false" data-tab="inferior" onclick="switchMapTab('inferior')">B. Unregulated pathways</button>
+          <button class="map-tab-btn" role="tab" aria-selected="false" data-tab="solutions" onclick="switchMapTab('solutions')">C. Targeted acceleration</button>
+        </div>
+
+        <div class="map-workbench">
+          <!-- LEFT: EQUAL EARTH POSTER CARTOGRAPHY -->
+          <div class="carto-frame">
+            <div class="carto-topbar">
+              <span id="cartoModeLabel">Layer A — Mining, fabrication, compute and e-waste</span>
+              <span>Projection: Equal Earth (equal-area proportion)</span>
+            </div>
+
+            <svg class="map-canvas" id="equalEarthMap" viewBox="0 0 800 400" role="img" aria-label="Interactive Equal Earth global map">
+              <defs>
+                <clipPath id="eeClip">
+                  <path d="M128 24 C42 108, 42 292, 128 376 L672 376 C758 292, 758 108, 672 24 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Ocean / Outer Plane -->
+              <rect x="0" y="0" width="800" height="400" fill="#E6DFCE" />
+
+              <!-- Equal Earth Graticule Oval -->
+              <path d="M128 24 C42 108, 42 292, 128 376 L672 376 C758 292, 758 108, 672 24 Z" fill="#F4EFE3" stroke="#141614" stroke-width="2" />
+
+              <g clip-path="url(#eeClip)">
+                <!-- Graticule lines -->
+                <line x1="40" y1="112" x2="760" y2="112" stroke="#D7D0BF" stroke-width="1" />
+                <line x1="40" y1="200" x2="760" y2="200" stroke="#C5BDAB" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="40" y1="288" x2="760" y2="288" stroke="#D7D0BF" stroke-width="1" />
+                <line x1="230" y1="24" x2="230" y2="376" stroke="#D7D0BF" stroke-width="1" />
+                <line x1="400" y1="24" x2="400" y2="376" stroke="#C5BDAB" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="570" y1="24" x2="570" y2="376" stroke="#D7D0BF" stroke-width="1" />
+
+                <!-- Continents (Equal-Area Proportional Planes) -->
+                <!-- North America -->
+                <path d="M98 78 L168 62 L235 66 L262 96 L236 124 L214 148 L194 176 L176 172 L152 146 L124 128 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+                <!-- Greenland -->
+                <path d="M268 38 L314 34 L324 58 L286 68 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.3" />
+                <!-- South America -->
+                <path d="M210 198 L254 204 L288 238 L272 288 L236 346 L220 338 L216 270 L198 226 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+                <!-- Europe -->
+                <path d="M362 70 L424 62 L448 84 L434 114 L394 122 L364 110 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+                <!-- Africa -->
+                <path d="M360 132 L428 130 L470 172 L462 230 L428 292 L396 286 L382 222 L348 184 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+                <!-- Asia -->
+                <path d="M446 66 L584 58 L662 84 L676 126 L628 158 L578 186 L536 188 L498 164 L456 146 L444 108 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+                <!-- Japan & Taiwan accents -->
+                <path d="M642 118 L654 108 L658 130 L644 134 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.2" />
+                <circle cx="626" cy="154" r="4" fill="#D4CBB6" stroke="#141614" stroke-width="1.1" />
+                <!-- Southeast Asia Islands -->
+                <path d="M562 204 L608 208 L624 222 L574 220 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.2" />
+                <!-- Australia -->
+                <path d="M590 258 L664 252 L682 296 L640 318 L586 298 Z" fill="#D4CBB6" stroke="#141614" stroke-width="1.4" />
+
+                <!-- Dynamic Flow Arcs Layer (Updated by JS) -->
+                <g id="mapArcsLayer"></g>
+
+                <!-- Dynamic Pins Layer (Updated by JS) -->
+                <g id="mapPinsLayer"></g>
+              </g>
+
+              <!-- Outer Frame Border Re-stroke -->
+              <path d="M128 24 C42 108, 42 292, 128 376 L672 376 C758 292, 758 108, 672 24 Z" fill="none" stroke="#141614" stroke-width="2" />
+            </svg>
+
+            <div class="carto-legend">
+              <div class="legend-items" id="cartoLegend"></div>
+              <span>Click a pin or tag below to inspect</span>
+            </div>
+
+            <div class="pin-quick-strip" id="pinQuickStrip" aria-label="Select a mapped region"></div>
+          </div>
+
+          <!-- RIGHT: CALM JAPANESE ANALYTICAL DRILL-DOWN FOLIO -->
+          <aside class="inspection-folio" aria-live="polite">
+            <div>
+              <div class="folio-meta-bar">
+                <span id="folioRegionTag">Region // Atacama Basin, Chile</span>
+                <span id="folioLayerBadge">Tab A // Supply Chain</span>
+              </div>
+
+              <h3 class="panel-title-serif ed-heading" id="folioTitle" style="margin-top:14px;">Site heading</h3>
+              <p class="ed-subheading" id="folioSub">Subheading</p>
+              <p class="ed-deck" id="folioDeck" style="font-size:1.18rem;">Deck</p>
+
+              <div class="onion-levels" role="tablist" aria-label="Depth layers">
+                <button class="level-btn active" data-level="1" onclick="setOnionLevel(1)">1. Overview</button>
+                <button class="level-btn" data-level="2" onclick="setOnionLevel(2)">2. System mechanism</button>
+                <button class="level-btn" data-level="3" onclick="setOnionLevel(3)">3. Primary sources</button>
+              </div>
+
+              <div id="folioContentArea"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--hairline); padding-top:12px; font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span>Layer depth: <strong id="onionDepthText">Level 1 of 3</strong></span>
+              <a href="#monitor" style="text-decoration:underline; text-underline-offset:3px;">View in project monitor &darr;</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORICAL PARALLELS -->
+    <section class="calm-band" id="history">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Historical comparisons in computing and energy</h2>
+          <p class="ed-subheading is-calm">Context — Why efficiency alone rarely lowers total use</p>
+          <p class="ed-deck">
+            The tension between rapid innovation and overlooked environmental costs has appeared in earlier waves of industrial and digital growth.
+          </p>
+        </div>
+
+        <div class="two-col-editorial">
+          <!-- Parallel 1: Silicon Valley & Mainframe to PC -->
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">1970s Silicon Valley and the shift from mainframes</h3>
+            <p class="ed-subheading is-calm">Computing history — Decentralization and hidden waste</p>
+            <p class="ed-deck" style="font-size:1.15rem;">
+              Personal computers moved everyday work off centralized mainframes, yet early semiconductor manufacturing left lasting groundwater contamination.
+            </p>
+            <p class="ed-body">
+              In the 1960s through the 1980s, semiconductor plants in Santa Clara County looked cleaner than heavy smokestack industries. Underground storage tanks, however, leaked industrial solvents such as trichloroethylene into local aquifers for years before monitoring caught the damage.
+            </p>
+            <div class="ed-more-copy" id="more-hist-1">
+              Santa Clara County still holds 23 active federal Superfund sites, the highest county concentration in the United States, while much of chip fabrication shifted overseas. The lesson for AI is twofold: moving everyday tasks onto local devices lowers centralized energy strain, but only transparent supply-chain monitoring prevents contamination from simply moving out of sight.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-hist-1', this)">Read more &rarr;</button>
+          </article>
+
+          <!-- Parallel 2: Watt's Steam Engine & Leaded Gasoline -->
+          <article class="editorial-panel">
+            <h3 class="panel-title-serif ed-heading">Watt’s steam engine and unregulated shortcuts</h3>
+            <p class="ed-subheading is-calm">Energy history — Jevons paradox and fast fixes</p>
+            <p class="ed-deck" style="font-size:1.15rem;">
+              Higher engine efficiency made coal power cheap enough to spread across every industry, driving total coal consumption far higher.
+            </p>
+            <p class="ed-body">
+              Economist William Stanley Jevons documented this rebound effect in 1865. Today, energy per AI query has fallen roughly tenfold a year, yet cheaper compute has embedded AI across search, video and office tools, lifting total demand.
+            </p>
+            <div class="ed-more-copy" id="more-hist-2">
+              Industrial history also shows the risk of fast shortcuts: early automakers adopted leaded gasoline for quick performance gains, creating decades of neurological harm before monitoring and standards forced cleaner chemistry. In AI buildouts, relying on behind-the-meter gas turbines and freshwater evaporation to beat grid queues repeats that pattern.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-hist-2', this)">Read more &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTIVE SOLUTIONS: LAYERED COMPUTE & CLEAN-ENERGY ACCELERATION -->
+    <section class="alt-band" id="solutions">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Lowering infrastructure strain while advancing clean energy</h2>
+          <p class="ed-subheading is-calm">Constructive solutions — Hardware, routing and scientific AI</p>
+          <p class="ed-deck">
+            Reducing ecological harm requires restraining unnecessary cloud compute while directing specialized scientific models toward physical energy bottlenecks.
+          </p>
+          <p class="ed-body">
+            Researchers separate bloated general-purpose consumer usage from narrow, physics-informed scientific models that consume a small fraction of total computing power.
+          </p>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="layer-card">
+            <h3 class="ed-heading">Local and hybrid routing</h3>
+            <p class="ed-subheading is-calm">Layer 1 — Intelligence Per Watt</p>
+            <p class="ed-deck" style="font-size:1.1rem;">
+              Everyday tasks do not require hyperscale data centers.
+            </p>
+            <p class="ed-body">
+              Stanford Hazy Research found that compact models running on personal hardware can handle 71% to 89% of routine queries, cutting cloud energy and compute demand by 60% to 80% when paired with selective cloud routing.
+            </p>
+            <div class="ed-more-copy" id="more-sol-1">
+              Running routine tasks locally also keeps personal notes and drafts off centralized servers — linking energy restraint directly to personal privacy in <a href="index.html#issue-2" style="text-decoration:underline;">Issue 2</a>.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-sol-1', this)">Read more &rarr;</button>
+          </div>
+
+          <div class="layer-card">
+            <h3 class="ed-heading">3D stacked silicon</h3>
+            <p class="ed-subheading is-calm">Layer 2 — Hardware architecture</p>
+            <p class="ed-deck" style="font-size:1.1rem;">
+              Stacking memory and logic vertically cuts wasted heat.
+            </p>
+            <p class="ed-body">
+              Conventional flat chips spend substantial energy shuttling data between separate memory and processor units. Multilayer 3D chip architectures developed by Stanford and partner universities target hundredfold gains in energy efficiency.
+            </p>
+            <div class="ed-more-copy" id="more-sol-2">
+              Alongside new interconnect materials and optical wiring, vertical chip integration reduces cooling loads at the silicon level before power reaches the building.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-sol-2', this)">Read more &rarr;</button>
+          </div>
+
+          <div class="layer-card">
+            <h3 class="ed-heading">Grid-flexible siting and heat reuse</h3>
+            <p class="ed-subheading is-calm">Layer 3 — Infrastructure discipline</p>
+            <p class="ed-deck" style="font-size:1.1rem;">
+              Unavoidable facilities can absorb surplus clean power and heat nearby towns.
+            </p>
+            <p class="ed-body">
+              Shifting non-urgent compute loads to hours when wind and solar power would otherwise be wasted, pairing closed-loop cooling with waste-heat district heating and enforcing A-to-G efficiency ratings reduce local strain.
+            </p>
+            <div class="ed-more-copy" id="more-sol-3">
+              European Union Energy Efficiency Directive reporting and proposed public facility labels create baseline accountability so communities can verify water and power claims.
+            </div>
+            <button class="read-more-link" type="button" onclick="toggleMore('more-sol-3', this)">Read more &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Long-Horizon Scientific AI Callout -->
+        <div class="horizon-callout">
+          <h3 class="panel-title-serif ed-heading">Using specialized AI to accelerate clean energy</h3>
+          <p class="ed-subheading is-calm">Long-horizon research — Materials, grids and fusion</p>
+          <p class="ed-deck" style="font-size:1.18rem;">
+            Targeted scientific models can shorten multi-decade discovery timelines, though physical manufacturing and grid construction remain the decisive bottlenecks.
+          </p>
+          <p class="ed-body">
+            Three long-horizon areas show documented promise: (1) self-driving laboratories and synthesis-aware programmable chemputation that turn digital recipes into reproducible robotic chemistry to discover cobalt-free batteries and carbon-capture materials with far less chemical waste; (2) real-time plasma stability control and digital twins for nuclear fusion and deep geothermal drilling; and (3) transmission modeling to unlock capacity across more than 2,061 gigawatts of stalled U.S. clean-energy grid projects.
+          </p>
+          <div class="ed-more-copy" id="more-horizon">
+            <strong>Realistic guardrails:</strong> Software moves at bit speed, while electrical grids, mines and reactors move at atom speed. The International Atomic Energy Agency notes that AI improves fusion simulation but cannot close fusion’s multi-decade financing and materials gap on its own. Clean-energy research never justifies delaying wind, solar and storage today.
+            <br /><br />
+            <em>Reference links (deep layer):</em>
+            <a href="https://www.chemify.io/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Programmable chemputation platform</a> &middot;
+            <a href="https://www.iaea.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">IAEA fusion outlook</a> &middot;
+            <a href="https://www.lbl.gov/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Lawrence Berkeley National Laboratory materials automation</a>
+          </div>
+          <button class="read-more-link" type="button" onclick="toggleMore('more-horizon', this)">Read more: Guardrails and references &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGOING PROJECT MONITOR -->
+    <section class="calm-band" id="monitor">
+      <div class="container">
+        <div style="max-width:780px;">
+          <h2 class="calm-title ed-heading">Ongoing project monitor</h2>
+          <p class="ed-subheading is-calm">Synthesis prototype — Open registries and citizen permits</p>
+          <p class="ed-deck">
+            Tracking announced, permitted and paused data center developments with primary source links and verification stamps.
+          </p>
+          <p class="ed-body">
+            Rather than amplifying unverified capacity announcements, this monitor separates speculative proposals from permitted construction, flags behind-the-meter fossil hookups and links directly to open registries including Epoch AI, FracTracker Alliance and European Union filings.
+          </p>
+        </div>
+
+        <div class="monitor-controls">
+          <div class="filter-row" role="group" aria-label="Filter monitored records">
+            <button class="filter-btn active" onclick="filterMonitor('all', this)">All records</button>
+            <button class="filter-btn" onclick="filterMonitor('flag', this)">Fossil or water flags</button>
+            <button class="filter-btn" onclick="filterMonitor('moratorium', this)">Moratorium or pause</button>
+            <button class="filter-btn" onclick="filterMonitor('clean', this)">Clean or heat-reuse</button>
+          </div>
+          <button class="btn-stamp" type="button" onclick="openMonitorModal()">Submit a local record</button>
+        </div>
+
+        <div class="monitor-table-wrap">
+          <table class="monitor-table">
+            <thead>
+              <tr>
+                <th>Site or cluster</th>
+                <th>Status</th>
+                <th>Key ecological factor</th>
+                <th>Provenance and date</th>
+              </tr>
+            </thead>
+            <tbody id="monitorBody">
+              <tr data-cat="flag">
+                <td><strong>Newton County, Georgia (U.S.)</strong>Hyperscale facility cluster</td>
+                <td><span class="status-badge flag">Operating / Litigation</span></td>
+                <td>Nearby residential wells depleted and sediment-fouled; light and water disputes in county court.</td>
+                <td>County filings and press investigations<br /><span style="font-family:var(--font-mono); font-size:11px;">Verified: Oct 2026</span></td>
+              </tr>
+              <tr data-cat="flag">
+                <td><strong>West Texas / Permian Basin (U.S.)</strong>Behind-the-meter power pairings</td>
+                <td><span class="status-badge flag">Permitted / Building</span></td>
+                <td>On-site natural gas turbines bypassing slow utility interconnection queues, locking in multi-decade emissions.</td>
+                <td>State air-permit filings and IEA outlook<br /><span style="font-family:var(--font-mono); font-size:11px;">Verified: Nov 2026</span></td>
+              </tr>
+              <tr data-cat="moratorium">
+                <td><strong>Page, Arizona and U.S. local wave</strong>Colorado Basin and 100+ localities</td>
+                <td><span class="status-badge">Proposed / Paused</span></td>
+                <td>Resident organizing over drought-basin water, noise and rate increases; state-level pauses in New York, Maine and Texas.</td>
+                <td>FracTracker policy tracker (1,021+ actions)<br /><span style="font-family:var(--font-mono); font-size:11px;">Verified: Nov 2026</span></td>
+              </tr>
+              <tr data-cat="clean">
+                <td><strong>Nordic district-heat clusters</strong>Finland, Sweden and Denmark</td>
+                <td><span class="status-badge clean">Operating</span></td>
+                <td>Closed-loop cooling paired with waste-heat recovery feeding municipal housing and low-carbon hydro/wind grids.</td>
+                <td>Municipal utility records and EU EED<br /><span style="font-family:var(--font-mono); font-size:11px;">Verified: Sep 2026</span></td>
+              </tr>
+              <tr data-cat="clean">
+                <td><strong>European Union EED registry zone</strong>2,900+ tracked facilities</td>
+                <td><span class="status-badge clean">Reporting mandate</span></td>
+                <td>Mandatory energy and water reporting alongside proposed A-to-G efficiency rating labels to close disclosure gaps.</td>
+                <td>EU Directive and Investigate Europe<br /><span style="font-family:var(--font-mono); font-size:11px;">Verified: Dec 2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LATERAL CROSS-LINKS & FOOTER -->
+  <footer class="lateral-footer">
+    <div class="container">
+      <span class="mono-kicker">Continue across anthropogenic.io</span>
+      <div class="lateral-grid" style="margin-top:16px;">
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Return to overview</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Hub</p>
+          <p class="ed-body" style="font-size:14px;">Review how all three core issues fit together across the site.</p>
+          <a class="read-more-link" href="index.html">Back to Home &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Local compute to personal privacy</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 2</p>
+          <p class="ed-body" style="font-size:14px;">Running lighter AI locally protects privacy and mental autonomy for families and workers.</p>
+          <a class="read-more-link" href="index.html#issue-2">Preview Issue 2 on Home &rarr;</a>
+        </div>
+        <div class="lateral-box">
+          <h3 class="panel-title-serif ed-heading" style="font-size:1.45rem;">Supply chains and linear waste</h3>
+          <p class="ed-subheading" style="margin-bottom:8px;">Bridge to Issue 3</p>
+          <p class="ed-body" style="font-size:14px;">See how short hardware lifespans and hidden environmental costs show up in the Shadow Ledger.</p>
+          <a class="read-more-link" href="index.html#issue-3">Preview Issue 3 on Home &rarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>anthropogenic.io — Issue 1: Environment and energy</span>
+        <span>Static Cloudflare build &middot; Zero ad trackers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MONITOR SUBMISSION MODAL -->
+  <div class="modal-backdrop" id="monitorModal" role="dialog" aria-modal="true" aria-labelledby="monitorModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModals()" aria-label="Close modal">&times;</button>
+      <h2 class="calm-title ed-heading" id="monitorModalTitle" style="font-size:2rem;">Submit a local infrastructure record</h2>
+      <p class="ed-subheading">Ongoing project monitor</p>
+      <p class="ed-deck" style="font-size:1.15rem;">
+        Share a public permit, zoning filing, water report or local ordinance for verification against public registries.
+      </p>
+      <form onsubmit="submitMonitorForm(event)">
+        <div class="form-field">
+          <label for="recLoc">City, county or watershed</label>
+          <input id="recLoc" type="text" placeholder="e.g., Newton County, Georgia" required />
+        </div>
+        <div class="form-field">
+          <label for="recType">Record type</label>
+          <select id="recType">
+            <option>Proposed or permitted data center</option>
+            <option>On-site gas plant or utility rate filing</option>
+            <option>Water allocation or cooling impact</option>
+            <option>Local moratorium or zoning ordinance</option>
+            <option>Heat-recovery or clean-grid project</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="recSource">Source link (permit PDF, docket or news report)</label>
+          <input id="recSource" type="url" placeholder="https://..." required />
+        </div>
+        <div class="form-field">
+          <label for="recNotes">Notes</label>
+          <textarea id="recNotes" rows="3" placeholder="Relevant filing dates, megawatts, water figures or local context..."></textarea>
+        </div>
+        <button class="btn-stamp" type="submit">Add to preview table</button>
+        <p id="monitorStatus" style="font-family:var(--font-mono); font-size:11px; color:var(--moss); margin:12px 0 0;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const navSpokes = document.getElementById("navSpokes");
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = navSpokes.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Inline Read More toggle
+    function toggleMore(targetId, btn) {
+      const box = document.getElementById(targetId);
+      const isOpen = box.classList.toggle("is-open");
+      btn.innerHTML = isOpen ? "Show less &uarr;" : "Read more &rarr;";
+    }
+
+    // =========================================================
+    // GLOBAL MAP DATA & INTERACTION (3 TABS x 3 ONION LEVELS)
+    // =========================================================
+    const mapDatasets = {
+      supply: {
+        modeLabel: "Layer A — Mining, fabrication, compute and e-waste",
+        layerBadge: "Tab A // Supply Chain",
+        legend: [
+          { color: "#B83D22", label: "Extraction or e-waste burden" },
+          { color: "#141614", label: "Chip fabrication or compute cluster" },
+          { color: "#2B5943", label: "Disclosure registry" }
+        ],
+        arcs: [
+          { d: "M232 278 Q380 180 626 154", color: "#B83D22", dash: "5 3" },
+          { d: "M626 154 Q420 55 210 112", color: "#141614", dash: "" },
+          { d: "M210 112 Q285 170 368 178", color: "#B83D22", dash: "4 3" }
+        ],
+        pins: [
+          {
+            id: "atacama",
+            x: 232, y: 278, color: "#B83D22",
+            short: "Atacama (Lithium)",
+            region: "Atacama Basin, Chile",
+            title: "Critical-mineral extraction and water",
+            sub: "Upstream supply chain — Brine and copper",
+            deck: "High-grade lithium and copper needed for batteries, transformers and servers draw heavily on arid watersheds.",
+            stat: "93.1% of materials entering the global economy still come from virgin extraction rather than circular recovery.",
+            l1: "Every data center relies on copper transmission wiring, backup batteries and rare-earth magnets mined far from the cities where AI models are sold.",
+            l2: "In high-altitude salt flats, lithium brine pumping competes with fragile wetlands and Indigenous grazing communities. Meanwhile, precision geological AI can narrow exploratory drilling, but only reduces harm when paired with material recycling and local consent.",
+            l3: [
+              "U.N. University (UNU-INWEH, 2026): Global supply-chain and environmental injustice assessment.",
+              "Circle Economy (2026): Circularity Gap Report material-flow benchmarks.",
+              "WRI Aqueduct: Open watershed-stress overlay data."
+            ]
+          },
+          {
+            id: "hsinchu",
+            x: 626, y: 154, color: "#141614",
+            short: "East Asia (Fabs)",
+            region: "Hsinchu and East Asia Corridor",
+            title: "Semiconductor fabrication and embodied carbon",
+            sub: "Midstream supply chain — Silicon wafers",
+            deck: "Manufacturing advanced AI processors requires ultra-pure water, continuous high-voltage electricity and fluorinated gases.",
+            stat: "Lifecycle assessments show chip and server manufacturing dominate several environmental impact categories before a chip runs its first prompt.",
+            l1: "Much of the environmental cost of an AI server occurs inside cleanrooms long before it reaches a data center rack.",
+            l2: "Extreme ultraviolet lithography and 1- to 3-year GPU replacement cycles concentrate industrial water and chemical demand in East Asia. Moving to vertical 3D chip designs and extending server lifespans directly cuts embodied emissions per calculation.",
+            l3: [
+              "Mistral AI Lifecycle Assessment (2025): Embodied server manufacturing impacts.",
+              "Stanford Mitra Lab (2025): Monolithic 3D chip architecture for lower data-movement waste."
+            ]
+          },
+          {
+            id: "nova",
+            x: 210, y: 112, color: "#141614",
+            short: "U.S. East (Clusters)",
+            region: "Northern Virginia, United States",
+            title: "Hyperscale compute concentration",
+            sub: "Operational compute — Grid and water load",
+            deck: "Dense regional clusters concentrate power demand faster than utility transmission lines can expand.",
+            stat: "Global data center electricity rose 17% in 2025; AI-focused centers jumped 50%.",
+            l1: "Northern Virginia carries one of the densest concentrations of commercial and AI compute facilities on Earth.",
+            l2: "Because grid transformers and high-voltage circuit breakers face 125- to 160-week supply backlogs, concentrated clusters trigger new fossil generation delays and push wholesale electricity costs higher for surrounding residents.",
+            l3: [
+              "International Energy Agency (IEA, 2026): Electricity demand and World Energy Outlook.",
+              "Epoch AI (2026): Satellite-verified frontier data center directory."
+            ]
+          },
+          {
+            id: "accra",
+            x: 368, y: 178, color: "#B83D22",
+            short: "West Africa (E-waste)",
+            region: "Accra and Global South Corridors",
+            title: "Short hardware lifespans and e-waste",
+            sub: "Downstream supply chain — Disposal burden",
+            deck: "Rapid GPU obsolescence turns high-value computing hardware into hazardous waste streams exported across borders.",
+            stat: "AI systems could generate up to 2.5 million metric tons of electronic waste a year by 2030.",
+            l1: "As frontier AI labs replace GPU clusters every 18 to 36 months, discarded racks and power hardware flow into global e-waste channels.",
+            l2: "Communities receiving informal scrap bear toxic heavy-metal exposure while capturing almost none of the economic gains from cloud services. Extending hardware service life, modular repair laws and mandatory producer take-back fees slow this pipeline.",
+            l3: [
+              "U.N. University (UNU-INWEH, 2026): E-waste projections and downstream inequity.",
+              "ILO and Right to Repair Coalitions: Circular job standards and longevity policy."
+            ]
+          },
+          {
+            id: "dublin",
+            x: 374, y: 86, color: "#2B5943",
+            short: "EU (Disclosures)",
+            region: "Dublin and European Union Zone",
+            title: "Mandatory reporting and rating labels",
+            sub: "Governance — Public transparency",
+            deck: "European regulators are introducing mandatory facility reporting and A-to-G efficiency labels to counter corporate opacity.",
+            stat: "First-round EU Energy Efficiency Directive compliance reached roughly 36%, prompting stricter 2026 labeling proposals.",
+            l1: "In Ireland, data centers already account for roughly one-fifth of national electricity consumption, driving strict grid-connection rules.",
+            l2: "To replace vague sustainability pledges, the EU Energy Efficiency Directive requires reporting on energy, water, waste heat and renewable matching, backed by investigative mapping of roughly 2,900 active and planned European sites.",
+            l3: [
+              "European Union Energy Efficiency Directive (2026): Facility reporting and A-to-G label proposal.",
+              "Investigate Europe / Data for Good (Dec 2026): Open European facility map."
+            ]
+          }
+        ]
+      },
+      inferior: {
+        modeLabel: "Layer B — Unmonitored growth, gas lock-in and local backlash",
+        layerBadge: "Tab B // Unregulated Paths",
+        legend: [
+          { color: "#B83D22", label: "Fossil lock-in or water dispute" },
+          { color: "#D9B44A", label: "Moratorium or local organizing" }
+        ],
+        arcs: [
+          { d: "M168 128 Q186 125 204 126", color: "#B83D22", dash: "4 3" },
+          { d: "M145 124 Q175 110 212 104", color: "#D9B44A", dash: "4 3" }
+        ],
+        pins: [
+          {
+            id: "georgia",
+            x: 204, y: 126, color: "#B83D22",
+            short: "Newton County, GA",
+            region: "Newton County, Georgia (U.S.)",
+            title: "Residential well failure beside hyperscale construction",
+            sub: "Local watershed conflict — Groundwater and glare",
+            deck: "Homeowners living roughly 1,000 feet from a major data center buildout documented dry, sediment-filled wells and constant industrial lighting.",
+            stat: "Private property impacts and groundwater loss reached county court filings in 2026.",
+            l1: "Rapid site grading and heavy construction near rural residential wells left families hauling water daily for households and livestock.",
+            l2: "When large industrial campuses are approved under municipal nondisclosure agreements without independent hydrogeological monitoring, nearby residents absorb water and noise losses first.",
+            l3: [
+              "Gwinnett County Superior Court filings and New York Times / New Republic reporting (2026).",
+              "FracTracker Alliance Open U.S. Data Centers Tracker."
+            ]
+          },
+          {
+            id: "westtx",
+            x: 168, y: 128, color: "#B83D22",
+            short: "West Texas (Gas)",
+            region: "Permian Basin and Gulf Coast (U.S.)",
+            title: "Behind-the-meter natural gas turbines",
+            sub: "Inferior shortcut — Bypassing grid queues",
+            deck: "To bring gigawatt campuses online faster than utilities can build clean transmission, operators are installing dedicated gas turbines.",
+            stat: "The IEA World Energy Outlook 2026 warned that new AI gas contracts risk locking in higher fossil emissions for decades.",
+            l1: "Waiting years for a utility grid connection slows down AI expansion, tempting developers to build their own fossil power plants on-site.",
+            l2: "Dedicated gas generation evades broader grid planning, increases local air pollution and undermines national decarbonization targets — repeating the historical pattern of fast, polluting industrial shortcuts.",
+            l3: [
+              "International Energy Agency (Nov 2026): World Energy Outlook data center gas warning.",
+              "U.S. state air-quality permit registries."
+            ]
+          },
+          {
+            id: "arizona",
+            x: 145, y: 124, color: "#D9B44A",
+            short: "Page, AZ (Drought)",
+            region: "Page, Arizona and Colorado Basin",
+            title: "Mega-campus proposals in arid watersheds",
+            sub: "Inferior siting — Evaporative cooling stress",
+            deck: "Proposals for multi-billion-dollar data centers in desert basins have sparked neighbor-led campaigns over heat, noise and water limits.",
+            stat: "AI water demand could equal the basic domestic needs of 1.3 billion people globally by 2030.",
+            l1: "In Page, Arizona, residents organized against a proposed $10 billion campus over water scarcity, continuous fan noise and night-sky light pollution.",
+            l2: "Evaporative cooling uses water to lower electricity bills, trading grid strain for permanent watershed loss in drought-stressed basins. Zero-water closed-loop cooling avoids this tradeoff.",
+            l3: [
+              "U.N. University (2026): Global data center water projection.",
+              "Local Arizona public hearing records (Oct 2026)."
+            ]
+          },
+          {
+            id: "moratoriums",
+            x: 212, y: 104, color: "#D9B44A",
+            short: "U.S. Moratoriums",
+            region: "New York, Maine, Texas and 100+ Localities",
+            title: "Municipal pauses and state permit audits",
+            sub: "Civic response — Moratorium wave",
+            deck: "More than 100 U.S. localities and several states moved in 2026 to pause or audit new data center permits over utility bill spikes.",
+            stat: "FracTracker documented over 1,021 local data center policy actions across 48 states.",
+            l1: "Communities are pushing back against tax breaks, secret zoning deals and higher residential electricity rates linked to nearby server clusters.",
+            l2: "State pauses and federal legislative proposals reflect a widening gap between fast-track permitting policies and voter support for strict grid and water guardrails.",
+            l3: [
+              "FracTracker Alliance (2026): U.S. Data Center Policy Actions Database.",
+              "AI Data Center Moratorium Act congressional filings (Nov 2026)."
+            ]
+          }
+        ]
+      },
+      solutions: {
+        modeLabel: "Layer C — Right-sized compute, 3D chips and clean-energy research",
+        layerBadge: "Tab C // Lower-Impact Paths",
+        legend: [
+          { color: "#2B5943", label: "Compute efficiency or clean heat" },
+          { color: "#141614", label: "Scientific AI for energy and materials" }
+        ],
+        arcs: [
+          { d: "M138 116 Q260 64 416 74", color: "#2B5943", dash: "" },
+          { d: "M372 86 Q500 58 648 120", color: "#2B5943", dash: "4 3" }
+        ],
+        pins: [
+          {
+            id: "stanford",
+            x: 138, y: 116, color: "#2B5943",
+            short: "Local Edge / 3D Chips",
+            region: "California and Personal Edge Devices",
+            title: "Intelligence Per Watt and 3D silicon",
+            sub: "Compute restraint — Local routing and chip stacking",
+            deck: "Running routine prompts on personal hardware and stacking memory vertically on chips drastically cut cloud data center pressure.",
+            stat: "Local routing handles 71% to 89% of everyday single-turn queries, cutting cloud energy and compute by 60% to 80%.",
+            l1: "Most daily AI queries do not need a warehouse of liquid-cooled GPUs miles away; compact local models can answer them on existing laptops and phones.",
+            l2: "Pairing Stanford's Intelligence Per Watt routing with monolithic 3D chip architecture — which targets 100- to 1,000-fold energy-delay gains — shrinks both operational power and centralized building demand while protecting user privacy.",
+            l3: [
+              "Stanford Hazy Research (2025–2026): Intelligence Per Watt local-hybrid framework.",
+              "Stanford Mitra Lab et al. (2025): Monolithic 3D chip fabrication."
+            ]
+          },
+          {
+            id: "nordics",
+            x: 416, y: 74, color: "#2B5943",
+            short: "Nordic Heat Reuse",
+            region: "Finland, Sweden and Denmark",
+            title: "Closed-loop cooling and district heating",
+            sub: "Siting discipline — Circular heat recovery",
+            deck: "Facilities sited on hydro and wind grids pipe low-grade server exhaust heat directly into municipal home-heating networks.",
+            stat: "Waste-heat recovery turns unavoidable thermal output into useful winter heating for nearby neighborhoods.",
+            l1: "Instead of evaporating freshwater to vent server heat into the sky, Nordic facilities feed heat pumps connected to city hot-water pipes.",
+            l2: "Combined with grid-flexible scheduling — running heavy batch jobs during surplus renewable hours — data centers act as grid stabilizers rather than drivers of fossil peaker plants.",
+            l3: [
+              "Stanford Bits & Watts / Sustainable Data Centers research.",
+              "European municipal district-heating utility reports."
+            ]
+          },
+          {
+            id: "chemputation",
+            x: 372, y: 86, color: "#141614",
+            short: "Lab-to-Factory AI",
+            region: "United Kingdom and U.S. National Labs",
+            title: "Self-driving labs and programmable chemputation",
+            sub: "Clean materials — Compressing discovery timelines",
+            deck: "Closed-loop robotic chemistry turns synthesis-aware software recipes into real materials with far less wasted solvent and trial-and-error.",
+            stat: "Automated material benches can isolate viable manufacturing recipes by testing under 1% of the chemical search space.",
+            l1: "Traditional battery and solar-material breakthroughs take 10 to 20 years to move from lab bench to factory floor.",
+            l2: "Programmable chemputation pairs retrosynthesis planning with machine-readable chemical code driving automated reaction and purification hardware. While still bound by physical feedstocks and industrial scale-up, it reduces wasted solvents and speeds discovery of cobalt-free batteries and carbon sorbents.",
+            l3: [
+              "Berkeley Lab AutoBot (2025–2026): Self-driving perovskite manufacturing optimization.",
+              "External reference: Programmable chemputation platform (chemify.io) and Glasgow literature."
+            ]
+          },
+          {
+            id: "fusiongrid",
+            x: 214, y: 112, color: "#141614",
+            short: "Fusion and Grid AI",
+            region: "U.S. and International Fusion / Grid Hubs",
+            title: "Plasma control and grid interconnection discovery",
+            sub: "Long-horizon energy — Physics and transmission",
+            deck: "Physics-informed models help stabilize fusion plasma and locate unused capacity across existing electrical transmission lines.",
+            stat: "More than 2,061 gigawatts of wind, solar and storage projects sit waiting in U.S. grid interconnection queues.",
+            l1: "Grid software pilots help utilities speed up interconnection studies and identify spare capacity on existing lines without waiting years for new corridors.",
+            l2: "In long-horizon fusion research (Princeton Plasma Physics Lab, MIT and Max Planck), reinforcement learning predicts plasma instabilities milliseconds ahead. Still, as the IAEA stresses, AI cannot replace physical copper wiring, transformer manufacturing or fusion's multi-decade financing gap.",
+            l3: [
+              "International Atomic Energy Agency (2026): World Fusion Outlook.",
+              "Lawrence Berkeley National Laboratory: U.S. Interconnection Queue data."
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentTab = "supply";
+    let currentPinIndex = 0;
+    let currentOnionLevel = 1;
+
+    function switchMapTab(tabKey) {
+      currentTab = tabKey;
+      currentPinIndex = 0;
+      currentOnionLevel = 1;
+
+      document.querySelectorAll(".map-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabKey;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      renderMap();
+      renderFolio();
+    }
+
+    function selectPin(idx) {
+      currentPinIndex = idx;
+      currentOnionLevel = 1;
+      renderMap();
+      renderFolio();
+    }
+
+    function setOnionLevel(lvl) {
+      currentOnionLevel = lvl;
+      renderFolio();
+    }
+
+    function renderMap() {
+      const ds = mapDatasets[currentTab];
+      document.getElementById("cartoModeLabel").textContent = ds.modeLabel;
+
+      // Render legend
+      document.getElementById("cartoLegend").innerHTML = ds.legend
+        .map(item => `<span><span class="legend-dot" style="background:${item.color};"></span>${item.label}</span>`)
+        .join("");
+
+      // Render arcs
+      document.getElementById("mapArcsLayer").innerHTML = ds.arcs
+        .map(a => `<path d="${a.d}" fill="none" stroke="${a.color}" stroke-width="1.8" ${a.dash ? `stroke-dasharray="${a.dash}"` : ""} />`)
+        .join("");
+
+      // Render SVG pins
+      const pinsHtml = ds.pins.map((p, idx) => {
+        const selected = idx === currentPinIndex;
+        return `
+          <g class="map-pin ${selected ? "is-selected" : ""}" onclick="selectPin(${idx})" tabindex="0" role="button" aria-label="Inspect ${p.region}">
+            <circle class="pin-halo" cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="${p.color}" stroke-width="1.5" stroke-dasharray="3 2" />
+            <circle class="pin-core" cx="${p.x}" cy="${p.y}" r="${selected ? 8 : 6.5}" fill="${p.color}" stroke="#FAF7F0" stroke-width="1.8" />
+          </g>
+        `;
+      }).join("");
+      document.getElementById("mapPinsLayer").innerHTML = pinsHtml;
+
+      // Render quick-select chips below map
+      document.getElementById("pinQuickStrip").innerHTML = ds.pins.map((p, idx) => `
+        <button class="pin-chip ${idx === currentPinIndex ? "is-selected" : ""}" type="button" onclick="selectPin(${idx})">
+          ${p.short}
+        </button>
+      `).join("");
+    }
+
+    function renderFolio() {
+      const ds = mapDatasets[currentTab];
+      const pin = ds.pins[currentPinIndex];
+
+      document.getElementById("folioRegionTag").textContent = `Region // ${pin.region}`;
+      document.getElementById("folioLayerBadge").textContent = ds.layerBadge;
+      document.getElementById("folioTitle").textContent = pin.title;
+      document.getElementById("folioSub").textContent = pin.sub;
+      document.getElementById("folioDeck").textContent = pin.deck;
+      document.getElementById("onionDepthText").textContent = `Level ${currentOnionLevel} of 3`;
+
+      document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.level) === currentOnionLevel);
+      });
+
+      const contentEl = document.getElementById("folioContentArea");
+      const isCalm = currentTab === "solutions";
+
+      if (currentOnionLevel === 1) {
+        contentEl.innerHTML = `
+          <div class="folio-stat-box ${isCalm ? "is-calm" : ""}">
+            <strong style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Key indicator</strong>
+            ${pin.stat}
+          </div>
+          <p class="ed-body">${pin.l1}</p>
+          <button class="read-more-link" type="button" onclick="setOnionLevel(2)">Read more: Open system mechanism &rarr;</button>
+        `;
+      } else if (currentOnionLevel === 2) {
+        contentEl.innerHTML = `
+          <p class="ed-body">${pin.l2}</p>
+          <button class="read-more-link" type="button" onclick="setOnionLevel(3)">Read more: View primary sources &rarr;</button>
+        `;
+      } else {
+        contentEl.innerHTML = `
+          <p class="ed-body" style="margin-bottom:8px;">Documented sources and public datasets supporting this region:</p>
+          <ul class="source-list">
+            ${pin.l3.map(src => `<li>${src}</li>`).join("")}
+          </ul>
+          <div style="margin-top:16px;">
+            <button class="read-more-link" type="button" onclick="setOnionLevel(1)">Return to overview &uarr;</button>
+          </div>
+        `;
+      }
+    }
+
+    // Monitor filter
+    function filterMonitor(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#monitorBody tr").forEach(row => {
+        row.style.display = (cat === "all" || row.dataset.cat === cat) ? "" : "none";
+      });
+    }
+
+    // Monitor modal
+    function openMonitorModal() {
+      document.getElementById("monitorStatus").textContent = "";
+      document.getElementById("monitorModal").classList.add("open");
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-backdrop").forEach(el => el.classList.remove("open"));
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModals();
+    });
+
+    function submitMonitorForm(e) {
+      e.preventDefault();
+      const loc = document.getElementById("recLoc").value.trim();
+      const type = document.getElementById("recType").value;
+      const notes = document.getElementById("recNotes").value.trim() || "Submitted for primary-source verification.";
+      const tbody = document.getElementById("monitorBody");
+      const row = document.createElement("tr");
+      row.dataset.cat = type.includes("Moratorium") ? "moratorium" : (type.includes("clean") ? "clean" : "flag");
+      row.innerHTML = `
+        <td><strong>${loc}</strong>${type}</td>
+        <td><span class="status-badge">Preview / Unverified</span></td>
+        <td>${notes}</td>
+        <td>Community submission<br /><span style="font-family:var(--font-mono); font-size:11px;">Staged today</span></td>
+      `;
+      tbody.prepend(row);
+      document.getElementById("monitorStatus").textContent =
+        `Added "${loc}" to the preview table above. Once connected to Cloudflare Workers, records can enter a review queue.`;
+      e.target.reset();
+    }
+
+    // Initial render
+    renderMap();
+    renderFolio();
+  </script>
+</body>
+</html>
