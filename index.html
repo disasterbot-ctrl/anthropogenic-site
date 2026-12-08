@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>anthropogenic.io — Beyond Alignment</title>
-  <meta name="description" content="How does AI affect climate, mental health and local economies." />
+  <meta name="description" content="AI IMPACT: Climate, Headspace and the Dismals" />
 
   <!-- Typography: Modernist Poster + Editorial Serif + Technical Mono + Clean Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,6 @@
 
   <style>
     :root {
-      /* Warm archival paper & mineral ink */
       --paper: #F2EDE2;
       --paper-light: #FAF7F0;
       --paper-tint: #E7E0D0;
@@ -21,18 +20,15 @@
       --ink-soft: #4E534D;
       --ink-faint: #7E837B;
 
-      /* Social-realist & punk accents */
       --vermilion: #B83D22;
       --vermilion-soft: rgba(184, 61, 34, 0.10);
       --ochre: #D9B44A;
-      --ochre-soft: rgba(217, 180, 74, 0.22);
+      --ochre-soft: rgba(217, 180, 74, 0.24);
 
-      /* Calm Japanese-inspired analytical & regenerative tones */
       --moss: #2B5943;
       --moss-soft: rgba(43, 89, 67, 0.11);
       --hairline: #CCC5B5;
 
-      /* Fonts */
       --font-poster: "Barlow Condensed", "Arial Narrow", sans-serif;
       --font-serif: "Instrument Serif", Georgia, serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -65,7 +61,37 @@
     }
 
     /* =========================================================
-       EDITORIAL HIERARCHY: HEADING -> SUBHEADING -> DECK -> BODY
+       FULL-FRAME BORDERLESS IMAGES + AP STYLE CAPTIONS
+    ========================================================= */
+    .media-figure {
+      margin: 0 0 18px;
+      padding: 0;
+      border: none;
+    }
+
+    .full-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: none;
+      background: var(--paper-tint);
+    }
+
+    .ap-caption {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin: 8px 0 0;
+    }
+
+    .ap-credit {
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       EDITORIAL HIERARCHY: HEADING -> SUBHEADING -> [IMAGE] -> DECK -> BODY
     ========================================================= */
     .ed-heading {
       margin: 0 0 6px;
@@ -79,7 +105,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--vermilion);
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
 
     .ed-deck {
@@ -129,9 +155,7 @@
       transition: color 0.15s ease;
     }
 
-    .read-more-link:hover {
-      color: var(--vermilion);
-    }
+    .read-more-link:hover { color: var(--vermilion); }
 
     /* =========================================================
        TOP ARCHIVAL STRIP & STICKY NAV
@@ -250,25 +274,67 @@
     .mobile-menu-btn { display: none; }
 
     /* =========================================================
-       BEAT 1: HERO
+       BEAT 1: HERO — TEXT ON LEFT 40%, RIGHT 60% UNCOVERED
     ========================================================= */
     .hero {
-      padding: 56px 0 64px;
-      border-bottom: 2px solid var(--ink);
+      position: relative;
+      width: 100%;
+      min-height: clamp(540px, 56.25vw, 800px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 0 0;
+      background-color: #1A242D;
+      border: none;
+      overflow: hidden;
+      color: var(--paper-light);
     }
 
-    .hero-wrap {
-      max-width: 820px;
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      border: none;
+      z-index: 0;
+    }
+
+    /* Subtle scrim strictly behind the left 40% text, leaving right 60% untouched */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(12, 18, 24, 0.72) 0%,
+        rgba(12, 18, 24, 0.56) 36%,
+        rgba(12, 18, 24, 0) 46%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 36px;
+    }
+
+    .hero-text-col {
+      width: 40%;
+      max-width: 480px;
     }
 
     h1.poster-title {
       font-family: var(--font-poster);
       font-weight: 800;
-      font-size: clamp(2.9rem, 6.4vw, 5.2rem);
-      line-height: 0.93;
+      font-size: clamp(2.25rem, 3.6vw, 3.45rem);
+      line-height: 0.94;
       letter-spacing: -0.015em;
       text-transform: uppercase;
       margin: 0 0 10px;
+      color: var(--paper-light);
     }
 
     h1.poster-title .accent-serif {
@@ -276,17 +342,38 @@
       font-weight: 400;
       font-style: italic;
       text-transform: none;
-      color: var(--vermilion);
+      color: var(--ochre);
       letter-spacing: -0.01em;
-      font-size: 1.05em;
+      font-size: 1.06em;
+    }
+
+    .hero .ed-subheading {
+      color: var(--ochre);
+      margin-bottom: 10px;
     }
 
     .hero .ed-deck {
-      font-size: 1.55rem;
+      font-size: 1.3rem;
       line-height: 1.28;
-      margin: 0 0 14px;
-      max-width: 52ch;
+      margin: 0 0 10px;
+      color: var(--paper-light);
     }
+
+    .hero .ed-body {
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: rgba(250, 247, 240, 0.90);
+      margin-bottom: 10px;
+    }
+
+    .hero .ed-more-copy {
+      font-size: 13.5px;
+      color: rgba(250, 247, 240, 0.88);
+      border-left-color: rgba(250, 247, 240, 0.35);
+    }
+
+    .hero .read-more-link { color: var(--paper-light); }
+    .hero .read-more-link:hover { color: var(--ochre); }
 
     .jump-pills {
       display: flex;
@@ -300,29 +387,43 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--paper-light);
       padding: 8px 14px;
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: var(--paper-light);
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      background: rgba(250, 247, 240, 0.94);
+      color: var(--ink);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .pill-link:hover {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--ink);
       transform: translateY(-2px);
     }
 
-    .pill-num {
-      color: var(--vermilion);
-      font-weight: 600;
+    .pill-num { color: var(--vermilion); font-weight: 600; }
+    .pill-link:hover .pill-num { color: var(--ink); }
+
+    .hero-caption-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(12, 18, 24, 0.72);
+      padding: 10px 0;
     }
 
-    .pill-link:hover .pill-num { color: var(--ochre); }
+    .hero-caption-bar .ap-caption {
+      margin: 0;
+      color: rgba(250, 247, 240, 0.86);
+    }
+
+    .hero-caption-bar .ap-credit {
+      color: rgba(217, 180, 74, 0.92);
+    }
 
     /* =========================================================
        BEAT 2: ASYMMETRIC THREE-DOOR GRID (FUKINSEI)
@@ -354,7 +455,7 @@
       grid-template-columns: 1.45fr 1fr;
       grid-template-rows: auto auto;
       gap: 28px;
-      align-items: stretch;
+      align-items: start;
     }
 
     /* Spoke 1: Wide Panoramic Horizontal Anchor */
@@ -366,8 +467,7 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .spoke-title-poster {
@@ -382,7 +482,7 @@
     .map-poster-frame {
       background: #EAE3D2;
       border: 1.5px solid var(--ink);
-      padding: 16px;
+      padding: 14px;
     }
 
     .map-poster-tabs {
@@ -413,7 +513,7 @@
       display: block;
     }
 
-    /* Spoke 2: Tall Vertical Folio (Punk Collage -> Intimate) */
+    /* Spoke 2: Tall Vertical Folio (Image represents ENTIRE Issue 2) */
     .spoke-agency {
       grid-column: 2 / 3;
       grid-row: 1 / 2;
@@ -422,7 +522,6 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 18px;
       background-image: radial-gradient(rgba(20, 22, 20, 0.06) 1px, transparent 1px);
       background-size: 14px 14px;
@@ -445,8 +544,8 @@
       background: var(--vermilion);
       color: var(--paper-light);
       padding: 3px 8px;
-      transform: rotate(-1.4deg);
-      margin-bottom: 12px;
+      transform: rotate(-1.2deg);
+      margin-bottom: 10px;
     }
 
     .redacted-bar {
@@ -458,40 +557,14 @@
       border-radius: 1px;
     }
 
-    .collage-split {
-      display: grid;
-      grid-template-columns: 104px 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .portrait-collage-box {
-      border: 1.5px solid var(--ink);
-      background: var(--paper-light);
-      padding: 6px;
-      position: relative;
-      transform: rotate(1.1deg);
-    }
-
-    .portrait-collage-box::after {
-      content: "";
-      position: absolute;
-      top: -7px;
-      right: 12px;
-      width: 36px;
-      height: 12px;
-      background: var(--ochre-soft);
-      border: 1px solid rgba(20, 22, 20, 0.25);
-    }
-
     .swot-mini {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       margin-top: 10px;
-      padding: 7px 10px;
+      padding: 7px 9px;
       background: var(--paper-light);
       border-left: 3px solid var(--moss);
     }
@@ -727,18 +800,9 @@
       margin: 0 0 6px;
     }
 
-    .loop-node .ed-subheading {
-      margin-bottom: 10px;
-    }
-
-    .loop-node.is-regen .ed-subheading {
-      color: var(--moss);
-    }
-
-    .loop-node .ed-deck {
-      font-size: 1.12rem;
-      margin-bottom: 8px;
-    }
+    .loop-node .ed-subheading { margin-bottom: 10px; }
+    .loop-node.is-regen .ed-subheading { color: var(--moss); }
+    .loop-node .ed-deck { font-size: 1.12rem; margin-bottom: 8px; }
 
     /* Lateral Bridges */
     .bridges-strip {
@@ -791,7 +855,7 @@
     .voice-card {
       background: var(--paper-light);
       border: 1px solid var(--hairline);
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -855,15 +919,6 @@
       background: var(--moss);
     }
 
-    .puppet-stage {
-      border: 1px solid var(--hairline);
-      background: #ECE5D5;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
     /* =========================================================
        BEAT 5: EDITORIAL CHARTER & FOOTER
     ========================================================= */
@@ -914,7 +969,7 @@
     }
 
     /* =========================================================
-       MODAL / SPOKE PREVIEW DRAWER
+       MODAL (MONITOR RECORD SUBMISSION)
     ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -932,7 +987,7 @@
     .modal-card {
       background: var(--paper-light);
       border: 2px solid var(--ink);
-      max-width: 680px;
+      max-width: 660px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -952,15 +1007,6 @@
       font-family: var(--font-mono);
       font-size: 14px;
     }
-
-    .modal-list {
-      margin: 16px 0 0;
-      padding-left: 18px;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-    }
-
-    .modal-list li { margin-bottom: 8px; }
 
     .form-field {
       display: flex;
@@ -990,6 +1036,9 @@
        RESPONSIVE
     ========================================================= */
     @media (max-width: 980px) {
+      .hero-text-col {
+        width: 52%;
+      }
       .asymmetric-grid,
       .loop-grid,
       .voices-asymmetric,
@@ -1013,6 +1062,18 @@
     }
 
     @media (max-width: 720px) {
+      .hero {
+        min-height: 500px;
+        padding-top: 40px;
+      }
+      .hero-text-col {
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-bg-img { object-position: 70% center; }
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(12, 18, 24, 0.86) 0%, rgba(12, 18, 24, 0.78) 100%);
+      }
       .nav-spokes { display: none; }
       .nav-spokes.open {
         display: flex;
@@ -1028,7 +1089,6 @@
         gap: 14px;
       }
       .mobile-menu-btn { display: inline-block; }
-      .collage-split { grid-template-columns: 1fr; }
       .ledger-bars { grid-template-columns: 1fr; }
     }
 
@@ -1043,7 +1103,7 @@
   <!-- TOP ARCHIVAL EDITION BAR -->
   <div class="edition-bar">
     <div class="container edition-inner">
-      <span class="edition-tag"><span class="pulse-dot" aria-hidden="true"></span> anthropogenic.io // Three issues beyond AI alignment</span>
+      <span class="edition-tag"><span class="pulse-dot" aria-hidden="true"></span> anthropogenic.io // Beyond Alignment</span>
       <span>Independent educational project</span>
     </div>
   </div>
@@ -1061,9 +1121,9 @@
       </a>
 
       <ul class="nav-spokes" id="navSpokes">
-        <li><a href="#issue-1">1. Environment</a></li>
-        <li><a href="#issue-2">2. Mental health</a></li>
-        <li><a href="#issue-3">3. Economy</a></li>
+        <li><a href="ecology.html">1. Environment</a></li>
+        <li><a href="agency.html">2. Mental health</a></li>
+        <li><a href="economy.html">3. Economy</a></li>
         <li><a href="#system-bridge">Connections</a></li>
         <li><a href="#voices">Voices and data</a></li>
       </ul>
@@ -1076,16 +1136,19 @@
   </header>
 
   <main id="top">
-    <!-- BEAT 1: HERO (HEADING -> SUBHEADING -> DECK -> BODY + READ MORE) -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-wrap">
+    <!-- BEAT 1: HERO — TEXT ON LEFT 40%, RIGHT 60% OF IMAGE UNCOVERED -->
+    <section class="hero" aria-label="Introduction">
+      <img class="hero-bg-img" src="images/hero.jpg" alt="A technician in a cleanroom suit inspects a semiconductor wafer beside lithography machinery." />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text-col">
           <h1 class="poster-title ed-heading">
             What AI costs<br />
             the planet, the mind<br />
             and <span class="accent-serif">the economy.</span>
           </h1>
-          <p class="ed-subheading">Three documented issues beyond AI alignment</p>
+          <p class="ed-subheading">AI Impact: Climate, Headspace and the Dismals</p>
           <p class="ed-deck">
             Public debate over artificial intelligence often focuses on hypothetical future risks while overlooking measurable effects already underway.
           </p>
@@ -1093,15 +1156,24 @@
             This site examines three connected areas: the environmental strain of computing infrastructure, mental health pressures affecting children and workers, and disruptions to local economies and public trust. Each topic moves from a plain overview to primary permits, medical journals, economic data and practical alternatives.
           </p>
           <div class="ed-more-copy" id="more-hero">
-            Every section uses a layered layout: bold visual diagrams introduce the main tension at the surface, and deeper panels organize peer-reviewed studies, public filings and step-by-step solutions underneath.
+            Every section uses a layered layout: bold visual frames introduce the main tension at the surface, and deeper panels organize peer-reviewed studies, public filings and step-by-step solutions underneath.
           </div>
           <button class="read-more-link" type="button" onclick="toggleMore('more-hero', this)">Read more &rarr;</button>
+        </div>
 
-          <div class="jump-pills">
-            <a class="pill-link" href="#issue-1"><span class="pill-num">1</span> Environment</a>
-            <a class="pill-link" href="#issue-2"><span class="pill-num">2</span> Mental health</a>
-            <a class="pill-link" href="#issue-3"><span class="pill-num">3</span> Economy</a>
-          </div>
+        <div class="jump-pills">
+          <a class="pill-link" href="ecology.html"><span class="pill-num">1</span> Environment</a>
+          <a class="pill-link" href="agency.html"><span class="pill-num">2</span> Mental health</a>
+          <a class="pill-link" href="economy.html"><span class="pill-num">3</span> Economy</a>
+        </div>
+      </div>
+
+      <div class="hero-caption-bar">
+        <div class="container">
+          <p class="ap-caption">
+            A cleanroom technician inspects a semiconductor wafer beside automated lithography equipment. Chip fabrication plants rely on ultra-pure water, continuous electricity and specialized materials before an AI model runs a single query.
+            <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+          </p>
         </div>
       </div>
     </section>
@@ -1111,7 +1183,7 @@
       <div class="container">
         <div class="section-intro">
           <span class="mono-kicker">Three core issues</span>
-          <span class="mono-kicker">Environment, mental health and economy</span>
+          <span class="mono-kicker">Climate, Headspace and the Dismals</span>
         </div>
 
         <div class="asymmetric-grid">
@@ -1120,6 +1192,16 @@
             <div>
               <h2 class="spoke-title-poster ed-heading">The physical footprint of AI</h2>
               <p class="ed-subheading">Issue 1 — Environment and energy (Global map)</p>
+
+              <!-- Full borderless 16:9 image below subheading -->
+              <figure class="media-figure">
+                <img class="full-image" src="images/issue-1.jpg" alt="A silhouetted figure stands beside a cooling basin facing high-voltage power lines and industrial cooling towers." />
+                <figcaption class="ap-caption">
+                  A lone figure stands beside a cooling basin facing high-voltage transmission lines and industrial cooling towers. Expanding AI data centers place growing demand on regional electrical grids and local water supplies.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+
               <p class="ed-deck">
                 Artificial intelligence depends on mines, chip factories, electrical grids and freshwater supplies across the globe.
               </p>
@@ -1164,40 +1246,34 @@
             </div>
           </article>
 
-          <!-- ISSUE 2: TALL VERTICAL FOLIO (PUNK COLLAGE -> INTIMATE) -->
+          <!-- ISSUE 2: TALL VERTICAL FOLIO (FULL IMAGE FOR ENTIRE ISSUE 2 BELOW SUBHEADING) -->
           <article class="spoke-agency" id="issue-2">
             <div>
               <h2 class="spoke-title-poster ed-heading">How AI and climate stress affect people</h2>
               <p class="ed-subheading">Issue 2 — Mental health and independence (Five portraits)</p>
+
+              <!-- Full borderless 3:4 image representing the ENTIRE Issue 2 -->
+              <figure class="media-figure">
+                <img class="full-image" src="images/issue-2.jpg" alt="A delivery rider wearing a helmet checks a smartphone beside a street overpass in harsh sunlight." />
+                <figcaption class="ap-caption">
+                  A delivery rider wearing a helmet checks a mobile dispatch screen amid city traffic under bright afternoon glare. Automated quotas, extreme heat and constant digital monitoring intersect in the daily lives of workers and young people.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+
               <p class="ed-deck">
                 Five illustrated portraits, based on court filings, U.N. reports and medical journals, examine how automated systems and climate disruption compound stress.
               </p>
             </div>
 
             <div class="collage-panel">
-              <span class="metric-stamp">Case 1 — Engagement score: 94.2</span>
-              <div class="collage-split">
-                <div class="portrait-collage-box" aria-hidden="true">
-                  <svg viewBox="0 0 100 112" width="100%" height="auto" fill="none">
-                    <rect x="0" y="0" width="100" height="112" fill="#F2EDE2"/>
-                    <rect x="4" y="6" width="44" height="100" fill="#E3DAC6"/>
-                    <path d="M48 6 L52 24 L46 42 L53 60 L47 84 L50 106" stroke="#141614" stroke-width="1.4" stroke-dasharray="3 2"/>
-                    <circle cx="50" cy="42" r="17" stroke="#141614" stroke-width="1.8" fill="#FAF7F0"/>
-                    <path d="M24 98 C24 72, 76 72, 76 98" stroke="#141614" stroke-width="1.8"/>
-                    <line x1="12" y1="22" x2="38" y2="22" stroke="#B83D22" stroke-width="3"/>
-                    <rect x="58" y="84" width="34" height="12" fill="#141614"/>
-                    <text x="61" y="93" font-family="IBM Plex Mono, monospace" font-size="7" fill="#FAF7F0">ID:04</text>
-                  </svg>
-                </div>
-                <div>
-                  <p style="margin:0 0 8px; font-size:13.5px; color:var(--ink-soft);">
-                    Recorded factor: <span class="redacted-bar">eco-distress</span> paired with heavy use of an AI companion.
-                  </p>
-                  <div class="swot-mini">
-                    <strong>Weakness to strength:</strong>
-                    <span>Clear boundaries and local support</span>
-                  </div>
-                </div>
+              <span class="metric-stamp">Pattern — Algorithmic score vs. human agency</span>
+              <p style="margin:0 0 8px; font-size:13.5px; color:var(--ink-soft);">
+                Each portrait begins with an institutional label — <span class="redacted-bar">risk metric</span> — before moving into personal experience and clinical context.
+              </p>
+              <div class="swot-mini">
+                <strong>Weakness to strength:</strong>
+                <span>Clear boundaries and local support</span>
               </div>
             </div>
 
@@ -1217,7 +1293,7 @@
             </div>
           </article>
 
-          <!-- ISSUE 3: HORIZONTAL SPLIT-RULE SHADOW LEDGER -->
+          <!-- ISSUE 3: HORIZONTAL SPLIT-RULE SHADOW LEDGER (FULL 16:9 IMAGE BELOW SUBHEADING) -->
           <article class="spoke-economy" id="issue-3">
             <div class="ledger-controls">
               <div>
@@ -1229,6 +1305,15 @@
                 <button type="button" id="btnRebalance" onclick="setLedgerMode('rebalance')">Rebalancing</button>
               </div>
             </div>
+
+            <!-- Full borderless 16:9 image below subheading (natural uncropped dimensions) -->
+            <figure class="media-figure" style="margin-bottom:4px;">
+              <img class="full-image" src="images/issue-3.jpg" alt="Assembly workers sit beside yellow robotic arms inside a blue-lit manufacturing hall." />
+              <figcaption class="ap-caption">
+                Assembly workers sit alongside automated robotic arms on a factory floor. Rapid automation and concentrated capital investment reshape manufacturing labor, institutional memory and regional trade diversity.
+                <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+              </figcaption>
+            </figure>
 
             <p class="ed-deck" id="ledgerDeck">
               Standard financial reports record investment and output speed above the line, leaving broader economic and environmental costs uncounted below it.
@@ -1379,16 +1464,16 @@
             </p>
           </div>
           <div class="bridge-list">
-            <div class="bridge-item"><code>Issue 1: Local computing</code> &rarr; <code>Issue 2: Personal privacy</code></div>
-            <div class="bridge-item"><code>Issue 2: Rural homeowner</code> &rarr; <code>Issue 1: Local permit tracker</code></div>
-            <div class="bridge-item"><code>Issue 2: Young artist</code> &rarr; <code>Issue 3: Creative economy</code></div>
-            <div class="bridge-item"><code>Issue 3: Language and fire knowledge</code> &rarr; <code>Issue 1: Land and water care</code></div>
+            <div class="bridge-item"><code><a href="ecology.html#solutions">Issue 1: Local computing</a></code> &rarr; <code><a href="agency.html#clinical-commons">Issue 2: Personal privacy</a></code></div>
+            <div class="bridge-item"><code><a href="agency.html#case-4">Issue 2: Rural homeowner</a></code> &rarr; <code><a href="ecology.html#monitor">Issue 1: Local permit tracker</a></code></div>
+            <div class="bridge-item"><code><a href="agency.html#case-5">Issue 2: Young artist</a></code> &rarr; <code><a href="economy.html#catalysts">Issue 3: Creative economy</a></code></div>
+            <div class="bridge-item"><code><a href="economy.html#amnesia">Issue 3: Language and fire knowledge</a></code> &rarr; <code><a href="ecology.html">Issue 1: Land and water care</a></code></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BEAT 4: VOICES, MEDIA & MONITOR -->
+    <!-- BEAT 4: VOICES, MEDIA & MONITOR (FULL BORDERLESS 4:3 IMAGES BELOW SUBHEADINGS) -->
     <section class="voices-section" id="voices">
       <div class="container">
         <div style="max-width:720px;">
@@ -1400,11 +1485,20 @@
         </div>
 
         <div class="voices-asymmetric">
-          <!-- Psychiatrist Audio Teaser -->
+          <!-- Card 1: Psychiatrists -->
           <div class="voice-card">
             <div>
               <h3 class="ed-heading">Child and adult psychiatrists</h3>
               <p class="ed-subheading">Clinical interviews — Audio</p>
+
+              <figure class="media-figure">
+                <img class="full-image" src="images/source-psychiatrists.jpg" alt="Two armchairs, a small child-sized table and an analog tape recorder sit in a sunlit consultation room." />
+                <figcaption class="ap-caption">
+                  Two armchairs, a small child-sized table and an analog tape recorder sit in a sunlit consultation room. Published child and adult psychiatrists examine how climate anxiety and digital tools affect patients.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+
               <p class="ed-deck" style="font-size:1.12rem;">
                 Published climate-psychiatry authors examine how social feeds and AI chatbots affect anxious children and adults.
               </p>
@@ -1412,7 +1506,7 @@
                 Short audio clips sit inside the five portraits in Issue 2, while full Q&amp;As and book links appear in the clinical reference section.
               </p>
               <div class="ed-more-copy" id="more-psych">
-                Extended 30- to 45-minute conversations will also be linked on YouTube for parents, educators and clinicians looking for deeper guidance.
+                Extended 30- to 45-minute conversations will also be linked on YouTube for parents, educators and clinicians looking for deeper guidance. <a href="agency.html#clinical-commons" style="text-decoration:underline;">Open Clinical Commons &rarr;</a>
               </div>
               <button class="read-more-link" type="button" onclick="toggleMore('more-psych', this)">Read more &rarr;</button>
             </div>
@@ -1433,11 +1527,20 @@
             </div>
           </div>
 
-          <!-- Philosophy YouTube Companion -->
+          <!-- Card 2: Philosophy YouTube Companion -->
           <div class="voice-card">
             <div>
               <h3 class="ed-heading">Animated philosophy discussions</h3>
               <p class="ed-subheading">YouTube companion series</p>
+
+              <figure class="media-figure">
+                <img class="full-image" src="images/source-philosophy.jpg" alt="Two hands hold rods controlling cut-paper shadow puppets in front of a backlit screen." />
+                <figcaption class="ap-caption">
+                  Two hands hold rods controlling cut-paper shadow puppets in front of a backlit screen. Tactile animations place historical and living philosophers in dialogue on boundaries for technology.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+
               <p class="ed-deck" style="font-size:1.12rem;">
                 Short cut-paper animations place historical thinkers in conversation with living philosophers on limits for technology.
               </p>
@@ -1445,29 +1548,30 @@
                 The series uses craft and measured humor to discuss privacy, attention and tool scale without partisan jargon.
               </p>
               <div class="ed-more-copy" id="more-phil">
-                Featured thinkers include historical writers Ivan Illich, Hannah Arendt and Simone Weil alongside living philosophers Helen Nissenbaum, C. Thi Nguyen and Shannon Vallor.
+                Featured thinkers include historical writers Ivan Illich, Hannah Arendt and Simone Weil alongside living philosophers Helen Nissenbaum, C. Thi Nguyen and Shannon Vallor. <a href="agency.html#philosophy" style="text-decoration:underline;">View all six thinkers &rarr;</a>
               </div>
               <button class="read-more-link" type="button" onclick="toggleMore('more-phil', this)">Read more &rarr;</button>
             </div>
-            <div class="puppet-stage">
-              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                <rect x="1" y="1" width="54" height="54" fill="#FAF7F0" stroke="#141614" stroke-width="1.2"/>
-                <circle cx="28" cy="21" r="9" fill="#D9B44A" stroke="#141614" stroke-width="1.4"/>
-                <path d="M14 48 L20 32 L36 32 L42 48 Z" fill="#B83D22" stroke="#141614" stroke-width="1.4"/>
-                <line x1="28" y1="3" x2="28" y2="12" stroke="#141614" stroke-width="1" stroke-dasharray="2 2"/>
-              </svg>
-              <div>
-                <strong style="display:block; font-size:13.5px;">Ep. 1: Tools, boundaries and public life</strong>
-                <span style="font-size:12px; color:var(--ink-soft);">Animated episodes and extended psychiatrist interviews</span>
-              </div>
+            <div style="border-top:1px solid var(--hairline); padding-top:12px;">
+              <strong style="display:block; font-size:13.5px;">Ep. 1: Tools, boundaries and public life</strong>
+              <span style="font-size:12px; color:var(--ink-soft);">Animated episodes and extended psychiatrist interviews</span>
             </div>
           </div>
 
-          <!-- Ongoing Project Monitor -->
+          <!-- Card 3: Ongoing Project Monitor -->
           <div class="voice-card">
             <div>
               <h3 class="ed-heading">Ongoing project monitor</h3>
               <p class="ed-subheading">Issue 1 infrastructure tracker</p>
+
+              <figure class="media-figure">
+                <img class="full-image" src="images/source-monitor.jpg" alt="A glass jar labeled well water, a county parcel map and a digital meter rest on a steel laboratory counter." />
+                <figcaption class="ap-caption">
+                  A jar labeled "well water," a county parcel map and a digital meter rest on a steel laboratory counter. Resident-submitted records and public registries help track local infrastructure impacts.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+
               <p class="ed-deck" style="font-size:1.12rem;">
                 Public facility registries and resident-submitted permits track data center growth and local ordinances.
               </p>
@@ -1516,26 +1620,11 @@
       </div>
 
       <div class="footer-bottom">
-        <span>anthropogenic.io — Home page draft</span>
-        <span>Planned sections: /ecology &middot; /agency &middot; /economy</span>
+        <span>anthropogenic.io — Home page</span>
+        <span>Sections: <a href="ecology.html">/ecology</a> &middot; <a href="agency.html">/agency</a> &middot; <a href="economy.html">/economy</a></span>
       </div>
     </div>
   </footer>
-
-  <!-- SPOKE PREVIEW MODAL -->
-  <div class="modal-backdrop" id="spokeModal" role="dialog" aria-modal="true" aria-labelledby="spokeModalTitle">
-    <div class="modal-card">
-      <button class="modal-close" type="button" onclick="closeModals()" aria-label="Close modal">&times;</button>
-      <h2 class="calm-title ed-heading" id="spokeModalTitle" style="font-size:2.1rem;">Section title</h2>
-      <p class="ed-subheading" id="spokeModalKicker">Section outline</p>
-      <p class="ed-deck" id="spokeModalDesc" style="font-size:1.2rem;"></p>
-      <ul class="modal-list" id="spokeModalList"></ul>
-      <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-        <span class="mono-kicker" id="spokeModalRoute">Planned page: /ecology</span>
-        <button class="btn-stamp" type="button" onclick="closeModals()">Close</button>
-      </div>
-    </div>
-  </div>
 
   <!-- MONITOR RECORD SUBMISSION MODAL -->
   <div class="modal-backdrop" id="monitorModal" role="dialog" aria-modal="true" aria-labelledby="monitorModalTitle">
@@ -1706,7 +1795,7 @@
       }
     }
 
-    // Audio Preview Toggle (Beat 4 placeholder interaction)
+    // Audio Preview Toggle
     const playBtn = document.getElementById("playSampleBtn");
     const audioBox = document.getElementById("audioPreview");
     const audioTimer = document.getElementById("audioTimer");
@@ -1723,55 +1812,7 @@
         : "Audio slot prepared for recorded psychiatrist interviews and transcripts.";
     });
 
-    // Spoke Architecture Preview Modal
-    const spokeData = {
-      ecology: {
-        kicker: "Issue 1 — Environment and energy",
-        title: "The physical footprint of AI",
-        desc: "An Equal Earth map moving from supply-chain diagrams into facility, water and clean-energy data.",
-        route: "Planned page: /ecology (ecology.html)",
-        items: [
-          "Historical comparisons: 1970s Silicon Valley groundwater contamination and James Watt's steam engine (Jevons paradox).",
-          "Three map tabs: A. Supply-chain impacts, B. Unregulated growth and fossil lock-in, C. Lower-impact computing and clean energy.",
-          "Solutions: Stanford Intelligence Per Watt, 3D chips, flexible grid loads, automated chemistry concepts and clean-energy research.",
-          "Ongoing monitor: Public registries (Epoch AI, FracTracker and European Union filings) paired with local permits."
-        ]
-      },
-      agency: {
-        kicker: "Issue 2 — Mental health and independence",
-        title: "How AI and climate stress affect people",
-        desc: "A vertical scroll through five illustrated global portraits grounded in court filings, U.N. reports and medical journals.",
-        route: "Planned page: /agency (agency.html)",
-        items: [
-          "Five illustrated portraits moving from institutional data frames into personal stories and reverse SWOT guides.",
-          "Short psychiatrist audio clips inside each portrait plus full written Q&As and book links.",
-          "Practical steps for consent, privacy and keeping daily judgment independent without leaving the internet.",
-          "Six philosophical perspectives (Nissenbaum, Nguyen, Vallor, Illich, Arendt and Weil) linked to animated YouTube discussions."
-        ]
-      },
-      economy: {
-        kicker: "Issue 3 — Economy, trade and trust",
-        title: "The Shadow Ledger",
-        desc: "A two-part balance sheet comparing reported financial gains against hidden economic and environmental costs.",
-        route: "Planned page: /economy (economy.html)",
-        items: [
-          "Layer 1: Capital crowding out, product cloning, lost institutional and language memory (Japan's tsunami stones and cultural burning) and the 25.4-trillion-euro linear waste gap.",
-          "Layer 2: Five global charts on AI investment concentration, 6.9% circularity, regional trade burdens, job cuts and language loss.",
-          "Layer 3: Real organizations (GABV, green banks, WFTO, Upstart Co-Lab, ELP, GAN, Circle Economy and ILO) and funding pathways."
-        ]
-      }
-    };
-
-    function openSpokeModal(key) {
-      const d = spokeData[key];
-      document.getElementById("spokeModalKicker").textContent = d.kicker;
-      document.getElementById("spokeModalTitle").textContent = d.title;
-      document.getElementById("spokeModalDesc").textContent = d.desc;
-      document.getElementById("spokeModalRoute").textContent = d.route;
-      document.getElementById("spokeModalList").innerHTML = d.items.map(i => `<li>${i}</li>`).join("");
-      document.getElementById("spokeModal").classList.add("open");
-    }
-
+    // Monitor modal
     function openMonitorModal() {
       document.getElementById("monitorStatus").textContent = "";
       document.getElementById("monitorModal").classList.add("open");
