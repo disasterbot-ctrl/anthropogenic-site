@@ -1294,30 +1294,28 @@
           </article>
 
           <!-- ISSUE 3: HORIZONTAL SPLIT-RULE SHADOW LEDGER (FULL 16:9 IMAGE BELOW SUBHEADING) -->
-          <article class="spoke-economy" id="issue-3">
-            <div class="ledger-controls">
-              <div>
-                <h2 class="spoke-title-poster ed-heading">The Shadow Ledger</h2>
-                <p class="ed-subheading" style="margin-bottom:0;">Issue 3 — Economy, trade and trust</p>
-              </div>
-              <div class="toggle-pill" role="group" aria-label="Shadow Ledger mode">
-                <button type="button" id="btnExtract" class="active" onclick="setLedgerMode('extract')">Current costs</button>
-                <button type="button" id="btnRebalance" onclick="setLedgerMode('rebalance')">Rebalancing</button>
-              </div>
-            </div>
+<article class="spoke-economy" id="issue-3">
+            <div>
+              <h2 class="spoke-title-poster ed-heading">The Shadow Ledger</h2>
+              <p class="ed-subheading">Issue 3 — Economy, trade and trust</p>
 
-            <!-- Full borderless 16:9 image below subheading (natural uncropped dimensions) -->
-            <figure class="media-figure" style="margin-bottom:4px;">
-              <img class="full-image" src="images/issue-3.webp" alt="Assembly workers sit beside yellow robotic arms inside a blue-lit manufacturing hall." />
-              <figcaption class="ap-caption">
-                Assembly workers sit alongside automated robotic arms on a factory floor. Rapid automation and concentrated capital investment reshape manufacturing labor, institutional memory and regional trade diversity.
-                <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
-              </figcaption>
-            </figure>
+              <figure class="media-figure" style="margin-bottom:4px;">
+                <img class="full-image" src="images/issue-3.webp" alt="Assembly workers sit beside yellow robotic arms inside a blue-lit manufacturing hall." />
+                <figcaption class="ap-caption">
+                  Assembly workers sit alongside automated robotic arms on a factory floor. Rapid automation and concentrated capital investment reshape manufacturing labor, institutional memory and regional trade diversity.
+                  <span class="ap-credit">(AI-generated illustration via Google AI Studio / anthropogenic.io)</span>
+                </figcaption>
+              </figure>
+            </div>
 
             <p class="ed-deck" id="ledgerDeck">
               Standard financial reports record investment and output speed above the line, leaving broader economic and environmental costs uncounted below it.
             </p>
+
+            <div class="toggle-pill" style="align-self: flex-start;" role="group" aria-label="Shadow Ledger mode">
+              <button type="button" id="btnExtract" class="active" onclick="setLedgerMode('extract')">Current costs</button>
+              <button type="button" id="btnRebalance" onclick="setLedgerMode('rebalance')">Rebalancing</button>
+            </div>
 
             <div class="shadow-ledger-box">
               <div class="ledger-half">
