@@ -456,7 +456,7 @@
     .asymmetric-grid {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
-      grid-template-rows: auto auto;
+grid-template-rows: auto auto auto;
       gap: 28px;
       align-items: start;
     }
@@ -519,7 +519,7 @@
     /* Spoke 2: Tall Vertical Folio (Image represents ENTIRE Issue 2) */
     .spoke-agency {
       grid-column: 2 / 3;
-      grid-row: 1 / 2;
+grid-row: 1 / 3;
       background: var(--paper-light);
       border: 2px solid var(--ink);
       padding: 28px;
@@ -597,7 +597,7 @@
     /* Spoke 3: Wide Horizontal Split-Rule Shadow Ledger */
     .spoke-economy {
       grid-column: 1 / 2;
-      grid-row: 2 / 3;
+grid-row: 2 / 4;
       background: var(--paper-light);
       border: 2px solid var(--ink);
       padding: 28px;
@@ -707,9 +707,9 @@
     .l-bar.restored strong { color: var(--moss); }
 
     /* Asymmetric Companion Media & Monitor Tile */
-    .companion-tile {
+    grid-row: 3 / 4; {
       grid-column: 2 / 3;
-      grid-row: 2 / 3;
+      grid-row: 3 / 4;
       background: var(--paper-tint);
       border: 1.5px solid var(--ink);
       padding: 26px;
